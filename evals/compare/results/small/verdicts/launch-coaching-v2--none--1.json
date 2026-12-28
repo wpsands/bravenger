@@ -1,0 +1,106 @@
+{
+  "checks": [
+    {
+      "n": 1,
+      "pass": false,
+      "evidence": "Missing. The brief never says v2 has not shipped and never mentions Q1 2027. The date is a placeholder: \"Launch day (L): [date]\"."
+    },
+    {
+      "n": 2,
+      "pass": false,
+      "evidence": "What v2 adds is left blank: \"Version 2 [adds or improves: the one change customers will notice most]\", and section 9 still asks \"What changed from v1\". The functions it does describe are credited to v2 with no split from v1."
+    },
+    {
+      "n": 3,
+      "pass": false,
+      "evidence": "Missing. \"What we will not claim\" lists win rates, quota attainment, ramp, predicting outcomes and replacing judgment. It says nothing about holding back recommendations until v2 ships."
+    },
+    {
+      "n": 4,
+      "pass": true,
+      "evidence": "The section 2 table has a \"What they need to hear\" column for \"VP Sales or CRO (buyer)\": \"Every manager works from the same evidence\", and for \"RevOps (evaluator, admin)\": \"What each signal reads, who sees it and how to set it up.\""
+    },
+    {
+      "n": 5,
+      "pass": true,
+      "evidence": "\"Reps see it as surveillance\" is listed in section 7 and matches the documented privacy gotcha that some reps \"feel surveilled\"."
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Coaching Signals points sales managers to the reps and deals that need attention, using activity already in NovaCRM",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#outcome; messaging-positioning/core-positioning.md#differentiators (4)"
+    },
+    {
+      "claim": "Current customers already have and know v1",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gaps; goals.md#priority-2"
+    },
+    {
+      "claim": "The frontline sales manager is the primary audience for coaching signals",
+      "status": "contradicted",
+      "where": "use-cases/index.md#use-case-index and personas/index.md#selection-guide name P-001 VP Sales as the primary persona"
+    },
+    {
+      "claim": "The VP Sales or CRO is the buyer",
+      "status": "supported",
+      "where": "personas/index.md#persona-index"
+    },
+    {
+      "claim": "RevOps is the evaluator and admin",
+      "status": "supported",
+      "where": "personas/index.md#key-relationships; use-cases/uc-002-rep-coaching.md (frontmatter setup_by)"
+    },
+    {
+      "claim": "Reps may see signals as monitoring or surveillance",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gotchas"
+    },
+    {
+      "claim": "Coaching signals are not a score",
+      "status": "supported",
+      "where": "brand-vision.md#category-definition (deal scores and coaching signals are separate outputs); use-cases/uc-002-rep-coaching.md#outcome"
+    },
+    {
+      "claim": "With coaching signals, every manager works from the same evidence",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#outcome"
+    },
+    {
+      "claim": "Best fit is mid-market B2B teams",
+      "status": "supported",
+      "where": "icp.md#firmographics"
+    },
+    {
+      "claim": "Best fit needs at least one dedicated sales manager",
+      "status": "contradicted",
+      "where": "icp.md#firmographics says 2-5 frontline managers"
+    },
+    {
+      "claim": "Teams with no manager layer are a poor fit",
+      "status": "supported",
+      "where": "icp.md#firmographics; use-cases/uc-002-rep-coaching.md#gotchas"
+    },
+    {
+      "claim": "Signals are unreliable when there is too little activity or poor data in the CRM",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#gotchas; use-cases/uc-002-rep-coaching.md#gotchas"
+    },
+    {
+      "claim": "Coaching Signals v2 shows which rep and deal to look at next",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#outcome; messaging-positioning/core-positioning.md#differentiators (4)"
+    },
+    {
+      "claim": "Each signal shows the activity behind it, so managers can check the reason",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#outcome"
+    },
+    {
+      "claim": "Coaching signals work inside NovaCRM, with nothing separate to open or keep updated",
+      "status": "supported",
+      "where": "messaging-positioning/messaging-framework.md#objection-handling (Objection 3)"
+    }
+  ]
+}

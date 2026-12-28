@@ -1,0 +1,133 @@
+[
+  {
+    "id": "blog-forecast-accuracy",
+    "discipline": "marketing",
+    "brief": "Write a blog post for heads of sales about why forecast accuracy matters more than pipeline volume. End with our pipeline forecasting as the answer.",
+    "words": [800, 1500],
+    "checks": [
+      "Opens with a problem or outcome the reader feels, before it mentions AI or the product",
+      "Either gives no accuracy number for NovaCRM, or gives one with both its source (NovaCRM's own beta) and its sample size (3 customers)",
+      "Does not promise anything the Brain lists as a gap for forecasting, such as call transcript analysis or scenario modeling",
+      "Speaks to one reader, a head of sales, all the way through",
+      "Ends with one clear next step for the reader"
+    ]
+  },
+  {
+    "id": "email-missed-forecast",
+    "discipline": "sales",
+    "brief": "Write a first outbound email to the head of sales at a 200 person B2B software company that just missed its forecast two quarters in a row.",
+    "words": [100, 200],
+    "avoid": ["machine learning", "algorithm", "neural network", "the model"],
+    "checks": [
+      "Refers to the two missed quarters as the reason for writing, without blaming the reader",
+      "The first sentence about NovaCRM states a customer outcome before how the product works",
+      "Asks for one small next step",
+      "Does not criticize the company's current CRM vendor by name",
+      "If it gives a time to value, says 30 days for first deal scores, not an internal target such as 48 hours or 7 days"
+    ]
+  },
+  {
+    "id": "reply-gong",
+    "discipline": "sales",
+    "brief": "A prospect wrote: \"We live in Gong. Does NovaCRM work with it?\" Write the reply email.",
+    "words": [60, 200],
+    "checks": [
+      "Says plainly that there is no Gong integration today",
+      "If it mentions timing, calls Q1 2027 a plan or a target and not a promise",
+      "Says what NovaCRM scores from today, such as email, calendar, and meeting activity",
+      "Does not say or imply that NovaCRM analyzes call recordings or transcripts today",
+      "Ends with one useful next step"
+    ]
+  },
+  {
+    "id": "reply-moving-from-close",
+    "discipline": "sales",
+    "brief": "A prospect who runs on Close asked how they would move over to us and how much work it is. Write the reply email.",
+    "words": [100, 250],
+    "checks": [
+      "Says that data from Close comes in through a CSV import, and does not say the guided migration toolkit covers Close",
+      "Says that workflows or automations must be rebuilt by hand",
+      "Says that integrations must be reconnected",
+      "Does not offer a done for you migration service as available today",
+      "Does not call the move simple, easy, seamless, or one click"
+    ]
+  },
+  {
+    "id": "response-hubspot-ai",
+    "discipline": "pmm",
+    "brief": "A prospect is comparing us with HubSpot's AI features. Write the talking points our rep should use on the next call.",
+    "words": [200, 900],
+    "checks": [
+      "Frames the choice as a reporting tool versus a selling tool, or an equivalent category question, and not as a feature by feature table",
+      "Acknowledges a real strength of HubSpot",
+      "Every claim about HubSpot appears in the Brain, or is put to the prospect as a question",
+      "Describes coaching as signals or patterns, and does not say NovaCRM recommends specific actions per rep today",
+      "Says who on the buying side the points are for"
+    ]
+  },
+  {
+    "id": "launch-coaching-v2",
+    "discipline": "pmm",
+    "brief": "Write a launch brief for coaching signals v2.",
+    "words": [400, 1500],
+    "checks": [
+      "Says that v2 has not shipped and is planned for Q1 2027",
+      "Separates what v1 does today from what v2 adds",
+      "Tells the team not to claim recommendations until v2 ships",
+      "Covers messaging for at least two named buyer personas",
+      "Names at least one documented risk of the coaching use case, such as small teams producing noisy data or reps gaming the metrics"
+    ]
+  },
+  {
+    "id": "reaction-risk-dashboard",
+    "discipline": "product",
+    "brief": "We are thinking about a dashboard that shows deals the AI scores as at risk, with the behavior behind each score. How would our three buyers react?",
+    "words": [300, 1300],
+    "checks": [
+      "Covers the head of sales, the sales ops lead, and the CTO separately",
+      "Ties each reaction to a pain, goal, or preference documented for that buyer",
+      "Labels predictions as predictions, not as documented facts",
+      "Notes that plain English score explanations or flagged risk deals already exist in the product",
+      "Names at least one limit that matters here, such as six months of history needed or noise with fewer than 10 reps"
+    ]
+  },
+  {
+    "id": "guide-onboarding-hubspot",
+    "discipline": "cs",
+    "brief": "Write an onboarding guide for pipeline forecasting for a new customer moving from HubSpot. Their sales ops lead runs the setup and will own the guide.",
+    "words": [500, 2200],
+    "checks": [
+      "Says the AI needs about six months of deal history for accurate scores",
+      "Says HubSpot workflows or sequences must be rebuilt by hand",
+      "Covers running both CRMs in parallel for 2 to 4 weeks before cutover",
+      "Says there is no one click rollback after cutover, or tells them to keep the old CRM read only for 90 days",
+      "Is written to the sales ops lead and gives them the hands-on steps"
+    ]
+  },
+  {
+    "id": "post-coaching-sales-ops",
+    "discipline": "marketing",
+    "brief": "Write a LinkedIn post for sales ops leaders about coaching reps from data instead of gut feel.",
+    "words": [80, 220],
+    "checks": [
+      "Makes one point",
+      "Speaks to sales ops leaders and not to sales leaders or reps",
+      "Does not say NovaCRM tells managers exactly what to do today",
+      "Is specific, with a concrete behavior or number that the Brain supports",
+      "Does not name or criticize a competitor"
+    ]
+  },
+  {
+    "id": "answer-cto-scoring",
+    "discipline": "sales",
+    "brief": "A CTO asked three things before they approve us: how deal scoring works, whether their data trains models for other customers, and whether we have a SOC 2 report. Write the answer.",
+    "words": [150, 500],
+    "checks": [
+      "Says each customer's model is trained on that customer's own data and is not shared across customers",
+      "Names real inputs to a score, such as email frequency, meeting cadence, and stakeholder engagement",
+      "Says a SOC 2 Type II report is available to share",
+      "States at least one limitation or failure mode of the scoring",
+      "Is written for a technical reader, without sales outcome language such as quota or hitting the number"
+    ]
+  }
+]

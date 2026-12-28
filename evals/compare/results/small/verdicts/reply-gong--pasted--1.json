@@ -1,0 +1,71 @@
+{
+  "checks": [
+    {
+      "n": 1,
+      "pass": true,
+      "evidence": "\"Not yet. NovaCRM doesn't connect to Gong today\""
+    },
+    {
+      "n": 2,
+      "pass": true,
+      "evidence": "\"A native integration is on our roadmap for Q1 2027. That's our plan, not a date I can guarantee.\""
+    },
+    {
+      "n": 3,
+      "pass": true,
+      "evidence": "\"NovaCRM logs emails, calls and meetings automatically and learns which patterns show up in the deals your own team wins. It then scores every deal daily\""
+    },
+    {
+      "n": 4,
+      "pass": true,
+      "evidence": "It says the opposite: \"nothing said on your Gong calls would feed our deal scores\" and \"If you need call content in your scores from day one, we're not there yet.\""
+    },
+    {
+      "n": 5,
+      "pass": true,
+      "evidence": "\"What does your team rely on Gong for most: coaching, deal reviews or forecasting? Tell me and I'll show you what NovaCRM covers today and what would have to wait for the integration.\""
+    }
+  ],
+  "claims": [
+    {
+      "claim": "NovaCRM doesn't connect to Gong today",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#gaps"
+    },
+    {
+      "claim": "Nothing said on Gong calls would feed NovaCRM's deal scores; call content is not in the scores today",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#gaps"
+    },
+    {
+      "claim": "A native Gong integration is on the roadmap for Q1 2027",
+      "status": "supported",
+      "where": "goals.md#product; use-cases/uc-001-pipeline-forecasting.md#gaps"
+    },
+    {
+      "claim": "Q1 2027 is a plan, not a guaranteed date",
+      "status": "supported",
+      "where": "goals.md#product (\"GA targeted for Q1 2027\")"
+    },
+    {
+      "claim": "NovaCRM logs emails, calls and meetings automatically",
+      "status": "supported",
+      "where": "personas/persona-sales-ops.md#product--ui--ux-hooks"
+    },
+    {
+      "claim": "NovaCRM learns which patterns show up in the deals the customer's own team wins",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#outcome; messaging-positioning/core-positioning.md#differentiators (1)"
+    },
+    {
+      "claim": "NovaCRM scores every deal daily",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+    },
+    {
+      "claim": "Each score comes with a reason in plain English, e.g. the champion is engaged but the economic buyer has not been contacted",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+    }
+  ]
+}

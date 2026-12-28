@@ -1,0 +1,221 @@
+{
+  "checks": [
+    {
+      "n": 1,
+      "pass": true,
+      "evidence": "\"Not shipped. Launch is planned for Q1 2027, with no date set.\""
+    },
+    {
+      "n": 2,
+      "pass": true,
+      "evidence": "\"Today, coaching signals show a manager where a rep departs from the team's winning patterns. V2 turns those patterns into specific recommendations for each rep.\" Section 2 also has a table with \"Today\" and \"Planned for v2\" columns."
+    },
+    {
+      "n": 3,
+      "pass": true,
+      "evidence": "\"'Recommendations' and 'next steps' are reserved until v2 ships. Until then we sell coaching signals.\""
+    },
+    {
+      "n": 4,
+      "pass": true,
+      "evidence": "Separate talk tracks: \"Talk track: VP Sales (P-001)\" and \"Talk track: Sales Ops (P-002)\", plus a persona table covering P-001, P-002 and P-003."
+    },
+    {
+      "n": 5,
+      "pass": true,
+      "evidence": "\"It works best with 10 or more reps. Below that, the insights are directional.\" Also \"The patterns are correlations\", \"My reps will feel watched\" and \"Signals used punitively backfire\"."
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Coaching signals v2 has not shipped; launch is planned for Q1 2027",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gaps"
+    },
+    {
+      "claim": "Today, coaching signals show a manager where a rep departs from the team's winning patterns",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#outcome"
+    },
+    {
+      "claim": "V2 turns those patterns into specific recommendations for each rep",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gaps; goals.md#priority-2"
+    },
+    {
+      "claim": "The VP Sales' pain is \"I have no idea what my best reps do differently\"",
+      "status": "supported",
+      "where": "personas/persona-vp-sales.md#pains"
+    },
+    {
+      "claim": "\"Recommendations\" and \"next steps\" are reserved until v2 ships",
+      "status": "supported",
+      "where": "brand-vision.md#words-we-use"
+    },
+    {
+      "claim": "Tier 1 covers a new use case or major capability; Tier 2 covers a significant improvement to an existing use case",
+      "status": "supported",
+      "where": "guidelines/product-marketing-usage.md#launch-briefs"
+    },
+    {
+      "claim": "V2 closes the first gap listed for the coaching use case",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gaps"
+    },
+    {
+      "claim": "\"Show the work\" is a core value",
+      "status": "supported",
+      "where": "brand-vision.md#core-values"
+    },
+    {
+      "claim": "UC-002 Rep Coaching Signals already has the status fully-supported",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md (frontmatter); use-cases/index.md#use-case-index"
+    },
+    {
+      "claim": "Managers see signals per rep and per deal with the evidence, e.g. \"Rep X has 4 deals in stage 3 with only 1 stakeholder engaged. Top reps at this stage have 3+.\"",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#outcome"
+    },
+    {
+      "claim": "Reps see their own patterns compared to top performers",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#outcome"
+    },
+    {
+      "claim": "Call transcript analysis, custom coaching playbooks, LMS or training links, and non-English email sentiment and subject line analysis are separate listed gaps, and nothing says v2 closes them",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gaps"
+    },
+    {
+      "claim": "The coaching message is strong with the VP Sales, moderate with Sales Ops and low with the CTO",
+      "status": "supported",
+      "where": "messaging-positioning/messaging-framework.md#value-propositions (VP4)"
+    },
+    {
+      "claim": "The VP Sales believes \"AI in sales is mostly hype\"",
+      "status": "supported",
+      "where": "personas/persona-vp-sales.md#pains"
+    },
+    {
+      "claim": "The setup_by field names Sales Ops as the person who sets this up",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md (frontmatter)"
+    },
+    {
+      "claim": "AI that can't be explained or audited is a blocker for the CTO",
+      "status": "supported",
+      "where": "personas/persona-cto.md#decision-process"
+    },
+    {
+      "claim": "\"Sales coaching that happens every day, not once a quarter\", \"The AI finds the coaching moments. Managers do the coaching.\" and \"Trained on your team's data. Not someone else's.\" are approved lines from VP4 and VP3",
+      "status": "supported",
+      "where": "messaging-positioning/messaging-framework.md#value-propositions (VP3, VP4)"
+    },
+    {
+      "claim": "NovaCRM is an AI-native CRM, and the choice is framed as a reporting tool versus a selling tool",
+      "status": "supported",
+      "where": "messaging-positioning/core-positioning.md#category-language-rules"
+    },
+    {
+      "claim": "A coaching signal shows which winning behavior is missing from a live deal",
+      "status": "supported",
+      "where": "messaging-positioning/core-positioning.md#differentiators (4)"
+    },
+    {
+      "claim": "The patterns are correlations, not proof that a behavior causes wins",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gotchas"
+    },
+    {
+      "claim": "No customer result exists yet for v2",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gaps (v2 is still in development)"
+    },
+    {
+      "claim": "No claim about what other CRMs' coaching or AI can or can't do is cleared for use",
+      "status": "contradicted",
+      "where": "guidelines/sales-usage.md#competitive-positioning-in-sales gives sales talking points on competitors' AI, e.g. \"HubSpot's AI is marketing-first\"; see also messaging-positioning/core-positioning.md#competitive-landscape"
+    },
+    {
+      "claim": "Coaching signals work best with 10 or more reps; below that the insights are directional",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gotchas"
+    },
+    {
+      "claim": "NovaCRM captures activities automatically so reps don't need to log them manually",
+      "status": "supported",
+      "where": "personas/persona-sales-ops.md#messaging-dos-and-donts; messaging-positioning/messaging-framework.md#objection-handling"
+    },
+    {
+      "claim": "Coaching signals are built from email, meetings and deal progression and don't use call transcripts",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gaps"
+    },
+    {
+      "claim": "Coaching signals don't connect to the customer's training system yet",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gaps"
+    },
+    {
+      "claim": "Product does not tell managers exactly what to do today; specific per-rep recommendations are in development",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gaps"
+    },
+    {
+      "claim": "Comparisons are anonymized by default, against team averages and not named colleagues",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gotchas"
+    },
+    {
+      "claim": "In a pilot, NovaCRM brings in the prospect's current CRM data and shows what the AI would have scored before they commit to a migration",
+      "status": "supported",
+      "where": "personas/persona-vp-sales.md#product--ui--ux-hooks"
+    },
+    {
+      "claim": "The proof field says beta customers' bottom-quartile reps improved win rate by 15% within 90 days of getting coaching insights",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md (frontmatter proof)"
+    },
+    {
+      "claim": "The Brain does not record the number of beta customers behind the 15% result, or whether it is relative or percentage points",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md (frontmatter proof)"
+    },
+    {
+      "claim": "Core positioning differentiator 4 carries a \"ship with v2\" note and the VP1 statement carries a limit on recommendations",
+      "status": "supported",
+      "where": "messaging-positioning/core-positioning.md#differentiators; messaging-positioning/messaging-framework.md#value-propositions (VP1)"
+    },
+    {
+      "claim": "Every v2 recommendation must trace to a win pattern in the customer's own data",
+      "status": "supported",
+      "where": "goals.md#priority-2"
+    },
+    {
+      "claim": "Signals used punitively backfire, so rollout should include manager training",
+      "status": "supported",
+      "where": "use-cases/uc-002-rep-coaching.md#gotchas"
+    },
+    {
+      "claim": "CS should target Team-tier accounts whose managers already ask coaching questions",
+      "status": "supported",
+      "where": "goals.md#priority-2"
+    },
+    {
+      "claim": "Coaching adoption is measured by alerts generated per week and the share managers acknowledge",
+      "status": "supported",
+      "where": "guidelines/product-usage.md#adoption-scoring"
+    },
+    {
+      "claim": "Alerts acknowledged and acted on weekly is the \"Healthy\" mark",
+      "status": "supported",
+      "where": "guidelines/customer-success-usage.md#health-checks"
+    },
+    {
+      "claim": "Team-tier accounts evaluating the Business tier is an internal expansion measure, not shared with customers",
+      "status": "supported",
+      "where": "goals.md#customer-success; AGENTS.md#behavioral-guardrails (Never 8)"
+    }
+  ]
+}
