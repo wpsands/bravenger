@@ -12,9 +12,8 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { brainOf, isMain } from '../utils.js';
 
-const BRAIN = 'company-brain';
 /** The folder itself, and not a longer name such as company-brain-private. */
 const NAMES_BRAIN = /company-brain(?![\w-])/;
 
@@ -32,11 +31,10 @@ function realish(p) {
   return path.join(fs.realpathSync(head), ...tail);
 }
 
-export function isBrainPath(filePath, projectDir, cwd = projectDir) {
+export function isBrainPath(filePath, cwd) {
   if (!filePath) return false;
-  const brain = realish(path.join(projectDir, BRAIN)).toLowerCase();
-  const target = realish(path.resolve(cwd, filePath)).toLowerCase();
-  return target === brain || target.startsWith(brain + path.sep);
+  const full = path.resolve(cwd, filePath);
+  return Boolean(brainOf(full) ?? brainOf(realish(full)));
 }
 
 const WRITERS =
@@ -45,9 +43,9 @@ const INTERPRETERS = /\b(?:python[\d.]*|node|deno|bun|ruby|perl|php)\b[^|;&]*(?:
 const REDIRECT_TO_BRAIN = />{1,2}\s*["']?[^\s"'|;&<>]*company-brain(?![\w-])/;
 
 /** True when a shell command names the Brain, or runs inside it, and can write. */
-export function commandWritesBrain(command, projectDir, cwd = projectDir) {
+export function commandWritesBrain(command, cwd) {
   if (!command) return false;
-  const insideBrain = isBrainPath(cwd, projectDir) || /\bcd\s+["']?[^\s"';&|]*company-brain(?![\w-])/.test(command);
+  const insideBrain = isBrainPath(cwd, cwd) || /\bcd\s+["']?[^\s"';&|]*company-brain(?![\w-])/.test(command);
   if (!insideBrain && !NAMES_BRAIN.test(command)) return false;
   if (REDIRECT_TO_BRAIN.test(command)) return true;
   if (insideBrain && />{1,2}\s*["']?(?!&|\/dev\/null)[^\s"'|;&<>]/.test(command)) return true;
@@ -61,8 +59,8 @@ export function decide(input, projectDir) {
 
   const what =
     tool === 'Bash' || tool === 'Monitor'
-      ? commandWritesBrain(args.command, projectDir, where) && 'This command can change Brain files'
-      : isBrainPath(args.file_path ?? args.notebook_path, projectDir, where) &&
+      ? commandWritesBrain(args.command, where) && 'This command can change Brain files'
+      : isBrainPath(args.file_path ?? args.notebook_path, where) &&
         `This changes ${path.relative(projectDir, path.resolve(where, args.file_path ?? args.notebook_path))}`;
   if (!what) return null;
 
@@ -101,4 +99,4 @@ async function main() {
   if (result) console.log(output(result));
 }
 
-if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) main();
+if (isMain(import.meta.url)) main();

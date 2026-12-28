@@ -18,7 +18,7 @@ You are the demo agent.
 
 test('renderPrompt strips frontmatter and adds a generated banner', () => {
   const out = renderPrompt(AGENT, 'demo');
-  assert.match(out, /^<!-- Generated from \.claude\/agents\/demo\.md/);
+  assert.match(out, /^<!-- Generated from agents\/demo\.md/);
   assert.doesNotMatch(out, /^---/m);
   assert.doesNotMatch(out, /name: demo/);
   assert.match(out, /You are the demo agent\.\n\n- Rule one\n$/);
@@ -44,6 +44,6 @@ test('check fails when a prompt is missing or stale, passes after sync', () => {
   fs.rmSync(tmp, { recursive: true, force: true });
 });
 
-test('shipped prompts/ is in sync with .claude/agents/', () => {
+test('shipped prompts/ is in sync with agents/', () => {
   assert.deepEqual(check(), { passed: true, errors: [] });
 });

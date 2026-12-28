@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Generates the tool-agnostic prompts in prompts/ from the Claude Code
- * subagents in .claude/agents/. The agent files are the single source of
+ * plugin agents in agents/. The agent files are the single source of
  * truth; prompts/*.md are derived and must never be edited by hand.
  *
  * Usage:
@@ -13,7 +13,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, rel, isMain } from './utils.js';
 
-export const AGENTS_DIR = path.join(ROOT, '.claude', 'agents');
+export const AGENTS_DIR = path.join(ROOT, 'agents');
 export const PROMPTS_DIR = path.join(ROOT, 'prompts');
 
 const FRONTMATTER = /^---\r?\n[\s\S]*?\r?\n---\r?\n/;
@@ -22,7 +22,7 @@ const FRONTMATTER = /^---\r?\n[\s\S]*?\r?\n---\r?\n/;
 export function renderPrompt(agentContent, agentName) {
   const body = agentContent.replace(FRONTMATTER, '').replace(/^\s+/, '').replace(/\s+$/, '');
   return [
-    `<!-- Generated from .claude/agents/${agentName}.md by scripts/sync-prompts.js. Do not edit; run npm run sync:prompts. -->`,
+    `<!-- Generated from agents/${agentName}.md by scripts/sync-prompts.js. Do not edit; run npm run sync:prompts. -->`,
     '',
     body,
     '',
@@ -72,7 +72,7 @@ if (isMain(import.meta.url)) {
       for (const e of errors) console.error(`❌ ${e}`);
       process.exit(1);
     }
-    console.log('✅ prompts/ is in sync with .claude/agents/');
+    console.log('✅ prompts/ is in sync with agents/');
   } else {
     for (const p of sync()) console.log(`wrote ${rel(p)}`);
   }

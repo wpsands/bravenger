@@ -2,10 +2,7 @@ node_modules/
 dist/
 .astro/
 .claude/*
-!.claude/agents/
-!.claude/skills/
-!.claude/workflows/
-!.claude/settings.json
+!.claude/CLAUDE.md
 .DS_Store
 .env
 *.log

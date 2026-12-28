@@ -4,9 +4,13 @@
 
 A Company Brain is a structured knowledge base that powers AI agents across Marketing, Sales, Product Marketing, Product, and Customer Success. Every agent reads from the same source of truth. Every output is cited, consistent, and aligned.
 
-This repo is a working template. Make a **private copy**, run `/setup` in Claude Code, and your AI agents have context from day one.
+It installs into Claude Code as a plugin. The plugin holds the agents, checks, and an example. Your strategy stays in your own private repo.
 
-> **Do not fork this repo to hold your company's strategy.** [Forks of a public repo are always public](https://docs.github.com/en/pull-requests/reference/forks), and a fork's visibility cannot be changed on its own. The quick start below gives you a private copy instead.
+```bash
+claude plugin install bravenger --marketplace wpsands/bravenger --scope project
+```
+
+> **Do not fork this repo to hold your company's strategy.** [Forks of a public repo are always public](https://docs.github.com/en/pull-requests/reference/forks), and a fork's visibility cannot be changed on its own. The quick start below keeps your Brain private.
 
 ## What's inside
 
@@ -25,13 +29,14 @@ company-brain/          ← Primary example (NovaCRM, a fictional AI-native CRM)
 │   └── messaging-framework.md  Value props, objections, funnel messaging
 └── guidelines/         5 discipline-specific agent instructions
 
-.claude/agents/         ← 6 subagents: marketing, sales, pmm, product, cs, drift-check
-.claude/skills/         ← 16 skills: content, governance, Brain evolution, setup
-.claude/workflows/      ← 4 multi-agent workflows: cascade-check, citation-audit, brain-audit, eval
-.claude/settings.json   ← Hooks: a person approves every Brain edit, then it is linted
+agents/                 ← 6 subagents: marketing, sales, pmm, product, cs, drift-check
+skills/                 ← 16 skills: content, governance, Brain evolution, setup
+workflows/              ← 4 multi-agent workflows: cascade-check, citation-audit, brain-audit, eval
+hooks/                  ← A person approves every Brain edit, then it is linted
+.claude-plugin/         ← Plugin and marketplace manifests
 evals/                  ← Golden briefs + rubric: proof the Brain works
-prompts/                ← Canonical prompts for non-Claude-Code tools (ChatGPT, API, etc.)
-scripts/                ← Mechanical validation (lint, frontmatter, citations, language)
+prompts/                ← The same agents as prompts, for non-Claude-Code tools (ChatGPT, API, etc.)
+scripts/                ← The linter, the hooks, and the setup script
 test/                   ← Test suite for the validators (Node built-in test runner)
 ```
 
@@ -50,49 +55,43 @@ An 11-step read order, citation requirements, and forbidden language (`company-b
 
 ## The agent layer (Claude Code)
 
-**Discipline subagents.** `/marketing`, `/sales`, `/pmm`, `/product`, `/cs` each launch an isolated subagent that does the full Brain read in its own context and returns cited output. Your main conversation stays clean, and independent deliverables run in parallel. Content agents are read-only — they cannot edit the Brain.
+**Discipline subagents.** `/bravenger:marketing`, `/bravenger:sales`, `/bravenger:pmm`, `/bravenger:product`, `/bravenger:cs` each launch an isolated subagent that does the full Brain read in its own context and returns cited output. Your main conversation stays clean, and independent deliverables run in parallel. Content agents are read-only — they cannot edit the Brain.
 
-**Drift checking.** `/drift-check` reviews any content against the Brain with a skeptical, isolated reviewer. Systemic violations are logged to `company-brain/drift-log.md`; when the same violation recurs, that's treated as evidence the Brain may be stale, not the content.
+**Drift checking.** `/bravenger:drift-check` reviews any content against the Brain with a skeptical, isolated reviewer. Systemic violations are logged to `company-brain/drift-log.md`; when the same violation recurs, that's treated as evidence the Brain may be stale, not the content.
 
-**Brain evolution with cascades.** The `/update-*` skills edit Brain files, then run the `cascade-check` workflow: one agent per Brain file hunts stale references to the old content, and every finding is adversarially verified before you're asked to approve fixes.
+**Brain evolution with cascades.** The `/bravenger:update-*` skills edit Brain files, then run the `cascade-check` workflow: one agent per Brain file hunts stale references to the old content, and every finding is adversarially verified before you're asked to approve fixes.
 
-**Semantic audits.** `/brain-audit` runs what no linter can: a citation-faithfulness sweep (does the cited section still *say* what the citing text claims?), contradiction finders across four dimensions, and a staleness scan — synthesized into one prioritized report. Schedule it weekly with `/schedule`.
+**Semantic audits.** `/bravenger:brain-audit` runs what no linter can: a citation-faithfulness sweep (does the cited section still *say* what the citing text claims?), contradiction finders across four dimensions, and a staleness scan — synthesized into one prioritized report. Schedule it weekly with `/schedule`.
 
-**The feedback loop.** `/propose-update` ingests field evidence — won/lost deal notes, support tickets, recurring drift-log entries — and proposes cited Brain amendments for human approval. Reality flows back into the Brain instead of drifting away from it.
+**The feedback loop.** `/bravenger:propose-update` ingests field evidence — won/lost deal notes, support tickets, recurring drift-log entries — and proposes cited Brain amendments for human approval. Reality flows back into the Brain instead of drifting away from it.
 
-**Evals.** `/eval` generates output for golden briefs (`evals/golden/`) using the real discipline subagents, then scores each output with a three-judge panel against `evals/rubric.md`. This is the answer to "does the Brain actually work" — run it after `/setup` and after major messaging changes.
+**Evals.** `/bravenger:eval` generates output for golden briefs (`evals/golden/`) using the real discipline subagents, then scores each output with a three-judge panel against `evals/rubric.md`. This is the answer to "does the Brain actually work" — run it after `/bravenger:setup` and after major messaging changes.
 
 ## Quick start
 
-Requires [Node.js](https://nodejs.org) 20 or later.
+You need Claude Code 2.1.292 or later, and [Node.js](https://nodejs.org) 20 or later with npm.
 
-1. **Make a private copy.** Create an empty **private** repository on GitHub (no README or license), then run this with your own address:
+1. **Open a private repository.** A new, empty one is fine. This is where your Brain will live.
+2. **Install the plugin** from that folder:
    ```bash
-   git clone https://github.com/wpsands/bravenger.git company-brain-private
-   cd company-brain-private
-   git remote rename origin upstream
-   git remote set-url --push upstream DISABLED
-   git remote add origin https://github.com/YOUR-ORG/YOUR-PRIVATE-REPO.git
-   git push -u origin main
+   claude plugin install bravenger --marketplace wpsands/bravenger --scope project
    ```
-   The fourth line stops an accidental push to the public repo.
-2. **Install and validate, before you edit anything:**
-   ```bash
-   npm install
-   npm run lint
-   ```
-   The hook that checks every Brain edit needs this install. Without it, the hook skips.
-3. **Open your copy in Claude Code and run `/setup`.** A staged interview replaces NovaCRM with your company, preserving every schema, and finishes by running your evals. (Manual alternative: replace `company-brain/` by hand, keep the file structure and frontmatter schemas.)
+   On an older version, run `claude plugin marketplace add wpsands/bravenger`, then `claude plugin install bravenger@bravenger --scope project`.
+3. **Start Claude Code and run `/bravenger:setup`.** Choose one:
+   - **Try the example.** It copies in NovaCRM, so you can use the agents right away.
+   - **Set up your company.** A staged interview writes your own Brain and finishes by running your evals.
 4. **Use the agents:**
    ```
-   /marketing write a blog post targeting the VP Sales persona about UC-001
-   /sales prep me for a discovery call with a CTO who thinks AI scoring is a black box
-   /drift-check [paste content]
+   /bravenger:marketing write a blog post targeting the VP Sales persona about UC-001
+   /bravenger:sales prep me for a discovery call with a CTO who thinks AI scoring is a black box
+   /bravenger:drift-check [paste content]
    ```
 
-**Already have a fork with real strategy in it?** Make the private copy above, move your files into it, then delete the fork. Treat anything you pushed as already seen: commits pushed to a fork can stay reachable through the original repo.
+**Already have a fork with real strategy in it?** Move your `company-brain/` and `evals/` into a private repo, install the plugin there, then delete the fork. Treat anything you pushed as already seen: commits pushed to a fork can stay reachable through the original repo.
 
-Using something other than Claude Code? The `prompts/` directory has the canonical per-discipline prompts — see `prompts/README.md`.
+**Coming from version 2?** Commands gained a prefix, so `/marketing` is now `/bravenger:marketing`. Delete your copies of `.claude/agents`, `.claude/skills`, `.claude/workflows`, the hooks in `.claude/settings.json`, `scripts/`, and `prompts/`. Keep `company-brain/` and `evals/`. If you changed an agent, move that rule into your Brain, for example into `company-brain/guidelines/`.
+
+**Using something other than Claude Code?** The `prompts/` folder has the same agents as prompts. See `prompts/README.md`.
 
 ## Validation
 
@@ -100,12 +99,12 @@ Mechanical to semantic:
 
 | Layer | What | When |
 |-------|------|------|
-| `npm run lint` | Frontmatter, every file and section reference, forbidden language, IDs and registries | Edit-time (hook), CI, on demand |
-| `/drift-check` | Content vs Brain: voice, persona, positioning violations | Before publishing anything |
-| `/brain-audit` | Brain vs itself: citation faithfulness, contradictions, staleness | Weekly, or after edit bursts |
-| `/eval` | Output quality: golden briefs scored by judge panel | After setup and messaging changes |
+| The linter | Frontmatter, every file and section reference, forbidden language, IDs and registries | Edit-time (hook), CI, on demand |
+| `/bravenger:drift-check` | Content vs Brain: voice, persona, positioning violations | Before publishing anything |
+| `/bravenger:brain-audit` | Brain vs itself: citation faithfulness, contradictions, staleness | Weekly, or after edit bursts |
+| `/bravenger:eval` | Output quality: golden briefs scored by judge panel | After setup and messaging changes |
 
-**What the linter catches.** 20 planted errors and 15 correct edits are permanent tests in `test/planted/`. The linter must catch all 20 and flag none of the 15. It matches the terms your Brain lists, in any word form. It does not catch synonyms or a wrong fact in a well formed sentence. `/brain-audit` looks for those.
+**What the linter catches.** 20 planted errors and 15 correct edits are permanent tests in `test/planted/`. The linter must catch all 20 and flag none of the 15. It matches the terms your Brain lists, in any word form. It does not catch synonyms or a wrong fact in a well formed sentence. `/bravenger:brain-audit` looks for those.
 
 **Allowing one use of a banned term.** Sometimes the Brain has to quote what it bans. Say so on that line, with a reason. Each entry covers one use:
 
@@ -117,14 +116,25 @@ Every vendor says "AI-powered." <!-- lint-allow: ai-powered -- quotes what vendo
 
 ## Guarded edits
 
-An agent cannot change `company-brain/` on its own. A hook (`scripts/hooks/guard-brain-edits.js`) stops each edit and asks you, in every mode that can ask. Where nobody can answer, such as a `claude -p` run or bypass mode, the edit is refused.
+An agent cannot change `company-brain/` on its own. A hook stops each edit and asks you, in every mode that can ask. `/bravenger:setup` also adds an ask rule to your `.claude/settings.json`, so the question holds even if the hook cannot run. Where nobody can answer, such as a `claude -p` run or bypass mode, the edit is refused.
 
 The hook reads shell commands on a best effort basis, and it does not see edits made outside Claude Code or by other connected tools. Review Brain changes in a pull request as the backstop. On GitHub, protect `main` and require a review.
+
+To lint every pull request in your own repo, add this step to a GitHub workflow after `actions/checkout`. Pin `ref` to a release you have read.
+
+```yaml
+- uses: actions/checkout@v4
+  with:
+    repository: wpsands/bravenger
+    ref: main
+    path: .bravenger
+- run: npm ci --prefix .bravenger && node .bravenger/scripts/lint-brain.js
+```
 
 The validators themselves are covered by a test suite built on Node's built-in test runner — no test framework dependency:
 
 ```bash
-npm test          # run the test suite
+npm ci
 npm run check     # lint + test, same as CI
 ```
 
@@ -148,7 +158,7 @@ Personas add `persona_id` and `dmu_function`. Use cases add `use_case_id`, `stat
 
 ## Example included
 
-**NovaCRM** (`company-brain/`) — A fictional AI-native CRM for mid-market sales teams. Series A, 45 employees. 3 personas, 3 use cases, full messaging framework, all 5 discipline guidelines. Replace with your own company data via `/setup`.
+**NovaCRM** (`company-brain/`) — A fictional AI-native CRM for mid-market sales teams. Series A, 45 employees. 3 personas, 3 use cases, full messaging framework, all 5 discipline guidelines. `/bravenger:setup` writes your own.
 
 ## Who built this
 

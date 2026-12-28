@@ -9,12 +9,13 @@
  * can carry a stable anchor, such as "## Priority 1: Win Q1 {#priority-1}", so
  * references survive a reworded title.
  *
- * The agent layer (agents, skills, evals) is checked with the same rules.
+ * Golden briefs are checked with the same rules, and so are Bravenger's own
+ * agents and skills.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { getAllMdFiles, rel, isMain, BRAIN_DIR } from './utils.js';
+import { getAllMdFiles, rel, isMain, BRAIN_DIR, ROOT } from './utils.js';
 
 const CITATION_RE = /\[\s*source\s*:\s*([^\]]*)\]/gi;
 const UNCLOSED_CITATION_RE = /\[\s*source\s*:[^\]]*$/i;
@@ -24,8 +25,11 @@ const REFERENCE_RE = /^((?:[\w.-]+\/)*[\w.-]+\.md)?(?:#([\w-]+))?$/;
 // Templates in instructions: uc-XXX.md, filename.md, "...", icp.md#section-name
 const PLACEHOLDER_RE = /x{3}|^filename|^file(#|$)|^\.\.\.$|#section(-name)?$/i;
 
-/** Folders outside the Brain whose instructions point into it. */
-const AGENT_LAYER = ['.claude/agents', '.claude/skills', 'evals'];
+/** Folders outside the Brain that point into it. */
+const AROUND_BRAIN = ['evals/golden'];
+const PLUGIN_SOURCES = ['agents', 'skills'];
+/** Files that instructions name but that live in the user's repo. */
+const USER_REPO_FILES = new Set(['CLAUDE.md']);
 
 export function slugify(heading) {
   return heading
@@ -100,7 +104,8 @@ export function run(brainDir = BRAIN_DIR, root = path.dirname(brainDir)) {
 
   const sources = [
     ...brainFiles,
-    ...AGENT_LAYER.map((dir) => path.join(root, dir))
+    ...[...AROUND_BRAIN, ...(root === ROOT ? PLUGIN_SOURCES : [])]
+      .map((dir) => path.join(root, dir))
       .filter((dir) => fs.existsSync(dir))
       .flatMap((dir) => getAllMdFiles(dir)),
   ];
@@ -150,6 +155,8 @@ export function run(brainDir = BRAIN_DIR, root = path.dirname(brainDir)) {
           else fail(ref.text, `Section not found in any Brain file: "${ref.section}"`);
           continue;
         }
+
+        if (!insideBrain && USER_REPO_FILES.has(ref.file)) continue;
 
         stats.total++;
         const wanted = ref.file ?? lastFile ?? ownName;

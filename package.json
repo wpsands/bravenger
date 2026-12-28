@@ -1,6 +1,6 @@
 {
   "name": "bravenger",
-  "version": "2.0.0",
+  "version": "3.0.0-beta.1",
   "description": "A structured company brain that powers AI agents across GTM disciplines.",
   "type": "module",
   "engines": {
@@ -33,7 +33,7 @@
     "url": "https://github.com/wpsands/bravenger/issues"
   },
   "homepage": "https://github.com/wpsands/bravenger#readme",
-  "devDependencies": {
+  "dependencies": {
     "js-yaml": "^4.1.1"
   }
 }
