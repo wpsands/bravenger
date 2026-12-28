@@ -4,7 +4,9 @@
 
 A Company Brain is a structured knowledge base that powers AI agents across Marketing, Sales, Product Marketing, Product, and Customer Success. Every agent reads from the same source of truth. Every output is cited, consistent, and aligned.
 
-This repo is a working template. Fork it, run `/setup` in Claude Code, and your AI agents have context from day one.
+This repo is a working template. Make a **private copy**, run `/setup` in Claude Code, and your AI agents have context from day one.
+
+> **Do not fork this repo to hold your company's strategy.** [Forks of a public repo are always public](https://docs.github.com/en/pull-requests/reference/forks), and a fork's visibility cannot be changed on its own. The quick start below gives you a private copy instead.
 
 ## What's inside
 
@@ -64,19 +66,31 @@ An 11-step read order, citation requirements, and forbidden language (`company-b
 
 Requires [Node.js](https://nodejs.org) 20 or later.
 
-1. **Fork this repo**
-2. **Open it in Claude Code and run `/setup`** — a staged interview replaces NovaCRM with your company, preserving every schema, and finishes by running your evals. (Manual alternative: replace `company-brain/` by hand, keep the file structure and frontmatter schemas.)
-3. **Install and validate:**
+1. **Make a private copy.** Create an empty **private** repository on GitHub (no README or license), then run this with your own address:
+   ```bash
+   git clone https://github.com/wpsands/bravenger.git company-brain-private
+   cd company-brain-private
+   git remote rename origin upstream
+   git remote set-url --push upstream DISABLED
+   git remote add origin https://github.com/YOUR-ORG/YOUR-PRIVATE-REPO.git
+   git push -u origin main
+   ```
+   The fourth line stops an accidental push to the public repo.
+2. **Install and validate, before you edit anything:**
    ```bash
    npm install
    npm run lint
    ```
+   The hook that checks every Brain edit needs this install. Without it, the hook skips.
+3. **Open your copy in Claude Code and run `/setup`.** A staged interview replaces NovaCRM with your company, preserving every schema, and finishes by running your evals. (Manual alternative: replace `company-brain/` by hand, keep the file structure and frontmatter schemas.)
 4. **Use the agents:**
    ```
    /marketing write a blog post targeting the VP Sales persona about UC-001
    /sales prep me for a discovery call with a CTO who thinks AI scoring is a black box
    /drift-check [paste content]
    ```
+
+**Already have a fork with real strategy in it?** Make the private copy above, move your files into it, then delete the fork. Treat anything you pushed as already seen: commits pushed to a fork can stay reachable through the original repo.
 
 Using something other than Claude Code? The `prompts/` directory has the canonical per-discipline prompts — see `prompts/README.md`.
 

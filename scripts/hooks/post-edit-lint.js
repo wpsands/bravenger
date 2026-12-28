@@ -44,7 +44,7 @@ async function main() {
     ({ run: runCitations } = await import("../check-citations.js"));
     ({ run: runLanguage } = await import("../scan-forbidden-language.js"));
   } catch {
-    // Dependencies not installed (fresh fork) — skip rather than block edits.
+    // Dependencies not installed (fresh copy) — skip rather than block edits.
     console.error("Brain lint hook skipped: run `npm install` to enable edit-time linting.");
     process.exit(0);
   }

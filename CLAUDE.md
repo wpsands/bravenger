@@ -9,7 +9,7 @@ You are working inside a Company Brain — a structured knowledge base that powe
 - Governance: `/drift-check` (content vs Brain), `/brain-audit` (Brain vs itself), `/eval` (does the Brain work)
 - Evolution: `/update-icp` `/update-persona` `/update-messaging` `/update-brand` `/update-use-case` `/update-goals` — each ends with the `cascade-check` workflow
 - Feedback loop: `/propose-update` — field evidence in, cited Brain amendments out
-- Fork setup: `/setup`
+- First-time setup, in a private copy: `/setup`
 
 **Workflows** (`.claude/workflows/`): cascade-check, citation-audit, brain-audit, eval.
 
