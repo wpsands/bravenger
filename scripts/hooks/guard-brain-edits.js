@@ -4,6 +4,8 @@
  *
  * - Edit, Write, and NotebookEdit on company-brain/** stop and ask.
  * - A shell command that would write to company-brain/ stops and asks.
+ * - The saved corrections in evals/ are guarded too, so that no agent can pass
+ *   a test by changing it.
  * - In a mode where nobody is asked, the change is refused.
  *
  * Reading the shell is best effort, so review Brain changes in a pull request
@@ -16,6 +18,9 @@ import { brainOf, isMain } from '../utils.js';
 
 /** The folder itself, and not a longer name such as company-brain-private. */
 const NAMES_BRAIN = /company-brain(?![\w-])/;
+
+/** Tests made from a person's corrections. scripts/improve.js adds them. */
+const NAMES_TEST = /evals\/(?:corrections|held-back)(?![\w-])/;
 
 /** Permission modes that skip questions. A `claude -p` run denies what would ask. */
 const UNATTENDED = new Set(['bypassPermissions', 'dontAsk']);
@@ -42,6 +47,11 @@ const WRITERS =
 const INTERPRETERS = /\b(?:python[\d.]*|node|deno|bun|ruby|perl|php)\b[^|;&]*(?:\s-[ce]\b|\s--eval\b|<<)/;
 const REDIRECT_TO_BRAIN = />{1,2}\s*["']?[^\s"'|;&<>]*company-brain(?![\w-])/;
 
+/** True when a shell command names a saved correction and can write. */
+export function commandWritesTest(command) {
+  return NAMES_TEST.test(command ?? '') && (/>{1,2}\s*["']?[^\s"'|;&<>]*evals\//.test(command) || WRITERS.test(command) || INTERPRETERS.test(command));
+}
+
 /** True when a shell command names the Brain, or runs inside it, and can write. */
 export function commandWritesBrain(command, cwd) {
   if (!command) return false;
@@ -57,11 +67,16 @@ export function decide(input, projectDir) {
   const { tool_name: tool, tool_input: args = {}, permission_mode: mode, cwd } = input;
   const where = cwd ?? projectDir;
 
-  const what =
-    tool === 'Bash' || tool === 'Monitor'
-      ? commandWritesBrain(args.command, where) && 'This command can change Brain files'
-      : isBrainPath(args.file_path ?? args.notebook_path, where) &&
-        `This changes ${path.relative(projectDir, path.resolve(where, args.file_path ?? args.notebook_path))}`;
+  const shell = tool === 'Bash' || tool === 'Monitor';
+  const target = args.file_path ?? args.notebook_path;
+  const file = !shell && target && path.relative(projectDir, path.resolve(where, target));
+
+  let what;
+  if (shell ? commandWritesBrain(args.command, where) : isBrainPath(target, where)) {
+    what = shell ? 'This command can change Brain files' : `This changes ${file}`;
+  } else if (shell ? commandWritesTest(args.command) : NAMES_TEST.test((file || '').replace(/\\/g, '/'))) {
+    what = shell ? 'This command can change a saved correction' : `This changes a saved correction, ${file}`;
+  }
   if (!what) return null;
 
   if (UNATTENDED.has(mode)) {
@@ -72,7 +87,7 @@ export function decide(input, projectDir) {
   }
   return {
     decision: 'ask',
-    reason: `${what}. Every agent reads the Brain, so a person approves each change.`,
+    reason: `${what}. Every agent relies on it, so a person approves each change.`,
   };
 }
 

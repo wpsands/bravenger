@@ -7,6 +7,7 @@ import { spawnSync } from 'node:child_process';
 import { ROOT } from '../scripts/utils.js';
 import {
   ARMS,
+  bannedLanguage,
   codeChecks,
   deliverable,
   draftPrompt,
@@ -61,6 +62,17 @@ test('code checks length and banned language', () => {
   assert.deepEqual(pass('Too short'), [false, true]);
   assert.deepEqual(pass('We leverage every open deal daily.'), [true, false]);
   assert.deepEqual(pass('We are the best of them all.'), [true, false]);
+});
+
+test('a draft may quote an approved line, list what to leave out, and name a job', () => {
+  const sales = fs.readFileSync(path.join(ROOT, 'company-brain', 'guidelines', 'sales-usage.md'), 'utf8');
+  const approved = sales.match(/\*\*vs\. Salesforce:\*\* "([^"]+)"/)[1];
+  assert.match(approved, /CRM with AI/);
+  const brain = path.join(ROOT, 'company-brain');
+  assert.deepEqual(bannedLanguage(`Say "${approved}"`, brain), []);
+  assert.deepEqual(bannedLanguage('### What to leave out\n\n- "Easy" and "best-in-class."', brain), []);
+  assert.deepEqual(bannedLanguage('Ask a solutions engineer.', brain), []);
+  assert.deepEqual(bannedLanguage('It is a CRM with AI, and a solution.', brain), ['crm with ai', 'solution']);
 });
 
 test('a score is the share of checks passed', () => {

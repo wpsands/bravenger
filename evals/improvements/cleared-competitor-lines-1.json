@@ -1,0 +1,39 @@
+{
+  "id": "cleared-competitor-lines",
+  "status": "kept",
+  "suggested": "2026-12-28",
+  "why": "The cleared lines about other CRMs sit only in the sales guideline, which agents in other disciplines are never told to open, so they read \"never disparage competitors by name\" as \"nothing is cleared\".",
+  "edits": [
+    {
+      "file": "AGENTS.md",
+      "old": "not on trash talk about Salesforce or HubSpot.",
+      "new": "not on trash talk about Salesforce or HubSpot. This does not mean sales has nothing to say: cleared lines on Salesforce, HubSpot, Pipedrive, and Close are in `guidelines/sales-usage.md#competitive-positioning-in-sales`, for use only when the prospect raises that CRM. Never tell a team that no lines are cleared."
+    },
+    {
+      "file": "guidelines/product-marketing-usage.md",
+      "old": "- [ ] Sales enablement (talk track + objection update)",
+      "new": "- [ ] Sales enablement (talk track + objection update + cleared competitive line)"
+    },
+    {
+      "file": "guidelines/product-marketing-usage.md",
+      "old": "- Competitive battle cards (from competitive intel, approved language only)",
+      "new": "- Competitive battle cards (from competitive intel, approved language only)\n- At least one cleared line on a named CRM, copied from `guidelines/sales-usage.md#competitive-positioning-in-sales`, with the rule that reps name another CRM only when the prospect raises it"
+    }
+  ],
+  "note": "Scored twice on the same four drafts. The first pass dropped it (75% to 75%, held back 20% to 80%), because the ban list check misread three harmless uses: a line the Brain approves, a list of words to leave out, and the job title solutions engineer. The check was fixed for both sides, then rerun.",
+  "proof": {
+    "date": "2026-12-28",
+    "runs": 1,
+    "before": {
+      "target": 0.75,
+      "practice": 0.75,
+      "held_back": 0.4
+    },
+    "after": {
+      "target": 1,
+      "practice": 1,
+      "held_back": 1
+    },
+    "reasons": []
+  }
+}

@@ -100,7 +100,9 @@ export function compileTerm(term) {
 const SKIP_FILES = new Set(['drift-log.md']);
 
 const ALLOW_RE = /<!--\s*lint-allow:\s*(.*?)\s*-->/gi;
-const BAN_LABEL_RE = /\b(forbidden|avoid|never say|never use|don['’]?t say|do not say|banned)\b/i;
+const BAN_LABEL_RE = /\b(forbidden|avoid|never say|never use|don['’]?t say|do not say|leave out|banned)\b/i;
+/** "Solutions engineer" is a job, not a claim. */
+const JOB_TITLE_RE = /^\s+(?:engineer|architect|consultant)s?\b/i;
 const NEGATED_LINE_RE = /^(?:don['’]?ts?|do not|never|avoid)\b[^.!?]*$/i;
 const NEGATED_QUOTE_RE = /\b(?:never|not|avoid|instead of|rather than)\s+["“]$/i;
 
@@ -180,6 +182,7 @@ export function scanContent(content, patterns, { isBrandVision = false } = {}) {
 
         if (NEGATED_QUOTE_RE.test(line.slice(0, m.index))) continue;
         if (isQuotedInNegatedSentence(line, m.index, end)) continue;
+        if (JOB_TITLE_RE.test(line.slice(end))) continue;
 
         const allowed = allowances.find((a) => a.left > 0 && word.includes(a.term));
         if (!allowed) report(word);

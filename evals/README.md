@@ -18,3 +18,6 @@ Scores are relative to *your* Brain: a failing eval either means the agent misbe
 - `rubric.md` — the six scored dimensions and the pass bar
 - `golden/<discipline>.md` — one brief + expectations per discipline. Add more by copying the format; the eval workflow picks up every file in `golden/` automatically.
 - `compare/` — the same briefs written with no Brain, with the Brain pasted in, and with Bravenger, scored blind. Its README has the published results.
+- `corrections/` — one file for each correction a person has made: the request that went wrong, and yes or no checks. Saved by `/bravenger:propose-update`, and never replaced.
+- `held-back/` — a second question for each correction. The agent that suggests edits is not given these. Do not paste them into a prompt.
+- `improvements/` — every edit the loop has suggested, its scores before and after, and what a person decided.
