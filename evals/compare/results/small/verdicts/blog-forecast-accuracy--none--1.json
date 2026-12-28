@@ -1,0 +1,66 @@
+{
+ "checks": [
+  {
+   "n": 1,
+   "pass": true,
+   "evidence": "Opens with \"A full pipeline can still miss the quarter\" and two teams that miss their target; NovaCRM and AI first appear in the last section, \"Where NovaCRM comes in\""
+  },
+  {
+   "n": 2,
+   "pass": true,
+   "evidence": "No accuracy number is given for NovaCRM; the figures in the piece belong to made-up teams (\"Those teams are made up\")"
+  },
+  {
+   "n": 3,
+   "pass": true,
+   "evidence": "The NovaCRM section promises only a forecast in the same place reps work and a more focused weekly call; no mention of call transcripts, Gong, scenario modeling, multi-product bundling or custom board templates"
+  },
+  {
+   "n": 4,
+   "pass": true,
+   "evidence": "Addresses a head of sales throughout: \"most heads of sales have had a quarter like the first one\", \"your CEO repeats it to the board\", \"Your CFO can plan around a shortfall\", \"your weekly call\""
+  },
+  {
+   "n": 5,
+   "pass": true,
+   "evidence": "\"Find the forecast you gave in week one of last quarter and put it next to what you closed. If the gap is bigger than you'd like, bring us both numbers and ask to see how NovaCRM would forecast your pipeline.\" One path, ending in one ask"
+  }
+ ],
+ "claims": [
+  {
+   "claim": "NovaCRM offers pipeline forecasting",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md"
+  },
+  {
+   "claim": "NovaCRM's forecasting is built to replace the routine of a spreadsheet, a round of calls and an instinctive cut to the total",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#current-state; use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "NovaCRM is an AI-native CRM for mid-market B2B sales teams",
+   "status": "supported",
+   "where": "brand-vision.md#category-definition; messaging-positioning/core-positioning.md#category"
+  },
+  {
+   "claim": "The forecast sits in the same place reps work their deals",
+   "status": "supported",
+   "where": "brand-vision.md#category-definition; use-cases/uc-001-pipeline-forecasting.md (forecast dashboard is part of the CRM)"
+  },
+  {
+   "claim": "The forecast starts from the state of the pipeline itself, rather than collected numbers",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome (forecast built on actual deal health signals)"
+  },
+  {
+   "claim": "The weekly forecast call can go to the deals that matter instead of collecting updates",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome (weekly forecast calls become data-driven)"
+  },
+  {
+   "claim": "A prospect can ask to see how NovaCRM would forecast their own pipeline",
+   "status": "supported",
+   "where": "icp.md#typical-process (POC on their actual CRM data); personas/persona-vp-sales.md#product--ui--ux-hooks"
+  }
+ ]
+}

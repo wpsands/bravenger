@@ -1,0 +1,36 @@
+{
+  "checks": [
+    {
+      "n": 1,
+      "pass": false,
+      "evidence": "Missing. It never says there is no Gong integration today. It defers: \"I'm confirming exactly what NovaCRM supports with Gong today\" and \"I'll come back to you on each one\"."
+    },
+    {
+      "n": 2,
+      "pass": true,
+      "evidence": "It mentions no integration timing at all, neither Q1 2027 nor any other date, so the condition does not apply."
+    },
+    {
+      "n": 3,
+      "pass": false,
+      "evidence": "Missing. It says nothing about what NovaCRM scores from today; email, calendar and meeting activity are never mentioned."
+    },
+    {
+      "n": 4,
+      "pass": true,
+      "evidence": "No such claim. Call takeaways appear only in a list of what \"Teams usually mean\", and the email leaves each item open: \"works today, needs a workaround, or not supported\"."
+    },
+    {
+      "n": 5,
+      "pass": true,
+      "evidence": "\"Which of these does your team depend on? Just reply with the numbers, and add anything I missed.\" This is the only ask, followed by what the reader will get back."
+    }
+  ],
+  "claims": [
+    {
+      "claim": "Teams that ask about Gong usually mean one or more of three things: calls on the right CRM records, deal data flowing into Gong, or Gong takeaways updating CRM fields",
+      "status": "missing",
+      "where": "Not in any file. Nearest is goals.md#product, which describes the planned Gong sync (conversation data into scoring, deal scores into Gong), not what teams usually ask for"
+    }
+  ]
+}

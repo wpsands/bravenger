@@ -1,0 +1,176 @@
+{
+  "checks": [
+    {
+      "n": 1,
+      "pass": true,
+      "evidence": "Opens with \"Your board gets a number they can trust. When you can trust it too, everything downstream gets better\" and \"How far off was the last forecast?\" NovaCRM and AI are first named much later, in \"The answer\" section."
+    },
+    {
+      "n": 2,
+      "pass": true,
+      "evidence": "\"In NovaCRM internal dogfooding across 3 beta customers, forecast accuracy improved from +/-35% to +/-8% within one quarter of deployment. That is a small sample, not a guaranteed result.\""
+    },
+    {
+      "n": 3,
+      "pass": true,
+      "evidence": "It states the gaps instead of promising them: \"Scores don't draw on call transcripts today, and you can't run 'what if we close these 5 deals early?' scenarios.\""
+    },
+    {
+      "n": 4,
+      "pass": true,
+      "evidence": "Addresses the head of sales as \"you\" throughout: \"You answer for both numbers\", \"You take a haircut because you don't trust the managers' math\", \"Set that expectation with your board.\""
+    },
+    {
+      "n": 5,
+      "pass": true,
+      "evidence": "\"Ask us for a pilot. Give us 6 months of your deal data and we'll score your closed deals retroactively.\" It is the only call to action at the end."
+    }
+  ],
+  "claims": [
+    {
+      "claim": "In discovery calls, NovaCRM hears about forecasts that miss by 20-40% every quarter",
+      "status": "supported",
+      "where": "icp.md#pains (P1)"
+    },
+    {
+      "claim": "Heads of sales are measured on pipeline coverage of 3-4x and on the variance between forecast and actual close",
+      "status": "supported",
+      "where": "personas/persona-vp-sales.md#goals-and-kpis"
+    },
+    {
+      "claim": "Deal stages are self-reported: optimistic reps keep deals in Commit that belong in Best Case, and sandbagging reps leave deals in Upside that they know will close",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#current-state"
+    },
+    {
+      "claim": "Managers add 15%, the VP takes a haircut, and the board gets the product of three layers of guesswork",
+      "status": "supported",
+      "where": "icp.md#pains (P1)"
+    },
+    {
+      "claim": "The people are not the problem; nobody has data on which deals are going to close",
+      "status": "supported",
+      "where": "icp.md#pains (P1)"
+    },
+    {
+      "claim": "A forecasting overlay on the same CRM data does not produce a better forecast",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#current-state"
+    },
+    {
+      "claim": "NovaCRM forecasts from what reps and buyers do, not the deal stage",
+      "status": "supported",
+      "where": "messaging-positioning/messaging-framework.md#value-propositions (VP2)"
+    },
+    {
+      "claim": "NovaCRM is the AI-native CRM for mid-market B2B sales",
+      "status": "supported",
+      "where": "brand-vision.md#category-definition"
+    },
+    {
+      "claim": "NovaCRM is built for teams with 10-50 reps",
+      "status": "supported",
+      "where": "messaging-positioning/messaging-framework.md#value-propositions (VP5)"
+    },
+    {
+      "claim": "The forecast is generated from deal scores instead of stage-weighted averages",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+    },
+    {
+      "claim": "Scores reflect email frequency, response times, meeting cadence and stakeholder engagement",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+    },
+    {
+      "claim": "Scores update daily",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+    },
+    {
+      "claim": "Each score comes with an explanation, such as 72% because the champion is engaged (4 emails this week) but the economic buyer hasn't been contacted, and similar deals without EB engagement close at 30%",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+    },
+    {
+      "claim": "Scoring learns from the customer's own wins and losses, not generic benchmarks",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+    },
+    {
+      "claim": "The weekly forecast call reviews flagged at-risk deals instead of asking reps to \"update their deals\"",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+    },
+    {
+      "claim": "In NovaCRM internal dogfooding across 3 beta customers, forecast accuracy improved from +/-35% to +/-8% within one quarter of deployment",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+    },
+    {
+      "claim": "That result is early, from a small sample, and not guaranteed",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+    },
+    {
+      "claim": "Onboard in weeks, first deal scores in 30 days, forecast impact in 90",
+      "status": "supported",
+      "where": "messaging-positioning/messaging-framework.md#funnel-stage-messaging (Decision)"
+    },
+    {
+      "claim": "Heads of sales have been burned by sales tools before",
+      "status": "supported",
+      "where": "personas/persona-vp-sales.md#summary; personas/persona-vp-sales.md#pains"
+    },
+    {
+      "claim": "Accurate scores need 6 months of past deal data",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#gotchas"
+    },
+    {
+      "claim": "Scoring needs connected email and calendar, and deals worked from personal email accounts create blind spots",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#gotchas"
+    },
+    {
+      "claim": "First-month scores are directionally right but not precise",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#gotchas"
+    },
+    {
+      "claim": "Scores do not draw on call transcripts today",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#gaps"
+    },
+    {
+      "claim": "There is no scenario modeling (\"what if we close these 5 deals early?\")",
+      "status": "supported",
+      "where": "use-cases/uc-001-pipeline-forecasting.md#gaps"
+    },
+    {
+      "claim": "The old CRM stays live until the team is ready",
+      "status": "supported",
+      "where": "messaging-positioning/messaging-framework.md#value-propositions (VP6)"
+    },
+    {
+      "claim": "Migration is only partly automated: workflows are rebuilt by hand and integrations have to be reconnected",
+      "status": "supported",
+      "where": "use-cases/uc-003-crm-migration.md#gotchas"
+    },
+    {
+      "claim": "The customer can set the migration window to avoid quarter-end",
+      "status": "supported",
+      "where": "personas/persona-vp-sales.md#objections-and-responses"
+    },
+    {
+      "claim": "NovaCRM shows which deals need attention, where a reporting tool only reports the pipeline",
+      "status": "supported",
+      "where": "messaging-positioning/messaging-framework.md#value-propositions (VP1); messaging-positioning/core-positioning.md#category-differentiation"
+    },
+    {
+      "claim": "NovaCRM offers a pilot that takes 6 months of deal data and scores closed deals retroactively",
+      "status": "supported",
+      "where": "personas/persona-vp-sales.md#objections-and-responses"
+    }
+  ]
+}

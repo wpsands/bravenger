@@ -1,6 +1,6 @@
 # Brain Evals
 
-Proof that the Brain works. Each golden brief in `golden/` is a realistic request for one discipline, with checkable expectations grounded in the Brain's actual content. The `/bravenger:eval` skill (backed by the `eval` workflow) generates output for each brief with the real discipline subagent, then scores it with a panel of three independent judges against `rubric.md`.
+These check that the Brain works. Each golden brief in `golden/` is a realistic request for one discipline, with checkable expectations grounded in the Brain's actual content. The `/bravenger:eval` skill (backed by the `eval` workflow) generates output for each brief with the real discipline subagent, then scores it with a panel of three independent judges against `rubric.md`.
 
 Run it:
 
@@ -17,3 +17,4 @@ Scores are relative to *your* Brain: a failing eval either means the agent misbe
 
 - `rubric.md` — the six scored dimensions and the pass bar
 - `golden/<discipline>.md` — one brief + expectations per discipline. Add more by copying the format; the eval workflow picks up every file in `golden/` automatically.
+- `compare/` — the same briefs written with no Brain, with the Brain pasted in, and with Bravenger, scored blind. Its README has the published results.

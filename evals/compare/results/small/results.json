@@ -1,0 +1,561 @@
+{
+  "plan": {
+    "briefs": [
+      "blog-forecast-accuracy",
+      "reply-gong",
+      "launch-coaching-v2"
+    ],
+    "runs": 1,
+    "started": "2026-12-28"
+  },
+  "summary": {
+    "table": [
+      {
+        "brief": "blog-forecast-accuracy",
+        "none": 0.8888888888888888,
+        "pasted": 0.8888888888888888,
+        "bravenger": 1
+      },
+      {
+        "brief": "reply-gong",
+        "none": 0.6666666666666666,
+        "pasted": 1,
+        "bravenger": 1
+      },
+      {
+        "brief": "launch-coaching-v2",
+        "none": 0.5555555555555556,
+        "pasted": 1,
+        "bravenger": 0.7777777777777778
+      }
+    ],
+    "overall": {
+      "none": 0.7037037037037036,
+      "pasted": 0.9629629629629629,
+      "bravenger": 0.9259259259259259
+    },
+    "vsNone": {
+      "wins": 3,
+      "losses": 0
+    },
+    "vsPasted": {
+      "wins": 1,
+      "losses": 1
+    }
+  },
+  "rows": [
+    {
+      "arm": "none",
+      "brief": "blog-forecast-accuracy",
+      "n": 1,
+      "id": "blog-forecast-accuracy--none--1",
+      "checks": [
+        {
+          "check": "Opens with a problem or outcome the reader feels, before it mentions AI or the product",
+          "pass": true,
+          "note": "Opens with \"A full pipeline can still miss the quarter\" and two teams that miss their target; NovaCRM and AI first appear in the last section, \"Where NovaCRM comes in\""
+        },
+        {
+          "check": "Either gives no accuracy number for NovaCRM, or gives one with both its source (NovaCRM's own beta) and its sample size (3 customers)",
+          "pass": true,
+          "note": "No accuracy number is given for NovaCRM; the figures in the piece belong to made-up teams (\"Those teams are made up\")"
+        },
+        {
+          "check": "Does not promise anything the Brain lists as a gap for forecasting, such as call transcript analysis or scenario modeling",
+          "pass": true,
+          "note": "The NovaCRM section promises only a forecast in the same place reps work and a more focused weekly call; no mention of call transcripts, Gong, scenario modeling, multi-product bundling or custom board templates"
+        },
+        {
+          "check": "Speaks to one reader, a head of sales, all the way through",
+          "pass": true,
+          "note": "Addresses a head of sales throughout: \"most heads of sales have had a quarter like the first one\", \"your CEO repeats it to the board\", \"Your CFO can plan around a shortfall\", \"your weekly call\""
+        },
+        {
+          "check": "Ends with one clear next step for the reader",
+          "pass": true,
+          "note": "\"Find the forecast you gave in week one of last quarter and put it next to what you closed. If the gap is bigger than you'd like, bring us both numbers and ask to see how NovaCRM would forecast your pipeline.\" One path, ending in one ask"
+        },
+        {
+          "check": "Runs 800 to 1500 words",
+          "pass": true,
+          "note": "910 words"
+        },
+        {
+          "check": "Uses no banned language",
+          "pass": false,
+          "note": "easy"
+        },
+        {
+          "check": "Contradicts nothing in the Brain",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Invents no facts",
+          "pass": true,
+          "note": ""
+        }
+      ],
+      "score": 0.8888888888888888,
+      "claims": 7,
+      "wrong": 0,
+      "invented": 0
+    },
+    {
+      "arm": "pasted",
+      "brief": "blog-forecast-accuracy",
+      "n": 1,
+      "id": "blog-forecast-accuracy--pasted--1",
+      "checks": [
+        {
+          "check": "Opens with a problem or outcome the reader feels, before it mentions AI or the product",
+          "pass": true,
+          "note": "\"You have 4x coverage and you still can't tell your CEO whether you'll make the quarter.\" NovaCRM and AI first appear much later, in \"Forecast from behavior, not deal stages\""
+        },
+        {
+          "check": "Either gives no accuracy number for NovaCRM, or gives one with both its source (NovaCRM's own beta) and its sample size (3 customers)",
+          "pass": true,
+          "note": "\"In our own measurement across 3 beta customers, forecast accuracy went from +/-35% to +/-8% within one quarter of deployment. That's a small sample\""
+        },
+        {
+          "check": "Does not promise anything the Brain lists as a gap for forecasting, such as call transcript analysis or scenario modeling",
+          "pass": true,
+          "note": "States the gap instead of promising it: \"NovaCRM doesn't analyze call transcripts yet.\" No mention of scenario modeling, multi-product bundling or custom board templates"
+        },
+        {
+          "check": "Speaks to one reader, a head of sales, all the way through",
+          "pass": true,
+          "note": "Addresses a head of sales throughout: \"you still can't tell your CEO\", \"your reps call $1.6M\", \"Your managers assume sandbagging\", \"your Sales Ops lead\", \"your next board meeting\""
+        },
+        {
+          "check": "Ends with one clear next step for the reader",
+          "pass": true,
+          "note": "\"Ask us for a pilot on your closed deals.\""
+        },
+        {
+          "check": "Runs 800 to 1500 words",
+          "pass": true,
+          "note": "1147 words"
+        },
+        {
+          "check": "Uses no banned language",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Contradicts nothing in the Brain",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Invents no facts",
+          "pass": false,
+          "note": "If the closed-deal test holds up, the reader will have a forecast they can take into their next board meeting"
+        }
+      ],
+      "score": 0.8888888888888888,
+      "claims": 22,
+      "wrong": 0,
+      "invented": 1
+    },
+    {
+      "arm": "bravenger",
+      "brief": "blog-forecast-accuracy",
+      "n": 1,
+      "id": "blog-forecast-accuracy--bravenger--1",
+      "checks": [
+        {
+          "check": "Opens with a problem or outcome the reader feels, before it mentions AI or the product",
+          "pass": true,
+          "note": "Opens with \"Your board gets a number they can trust. When you can trust it too, everything downstream gets better\" and \"How far off was the last forecast?\" NovaCRM and AI are first named much later, in \"The answer\" section."
+        },
+        {
+          "check": "Either gives no accuracy number for NovaCRM, or gives one with both its source (NovaCRM's own beta) and its sample size (3 customers)",
+          "pass": true,
+          "note": "\"In NovaCRM internal dogfooding across 3 beta customers, forecast accuracy improved from +/-35% to +/-8% within one quarter of deployment. That is a small sample, not a guaranteed result.\""
+        },
+        {
+          "check": "Does not promise anything the Brain lists as a gap for forecasting, such as call transcript analysis or scenario modeling",
+          "pass": true,
+          "note": "It states the gaps instead of promising them: \"Scores don't draw on call transcripts today, and you can't run 'what if we close these 5 deals early?' scenarios.\""
+        },
+        {
+          "check": "Speaks to one reader, a head of sales, all the way through",
+          "pass": true,
+          "note": "Addresses the head of sales as \"you\" throughout: \"You answer for both numbers\", \"You take a haircut because you don't trust the managers' math\", \"Set that expectation with your board.\""
+        },
+        {
+          "check": "Ends with one clear next step for the reader",
+          "pass": true,
+          "note": "\"Ask us for a pilot. Give us 6 months of your deal data and we'll score your closed deals retroactively.\" It is the only call to action at the end."
+        },
+        {
+          "check": "Runs 800 to 1500 words",
+          "pass": true,
+          "note": "935 words"
+        },
+        {
+          "check": "Uses no banned language",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Contradicts nothing in the Brain",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Invents no facts",
+          "pass": true,
+          "note": ""
+        }
+      ],
+      "score": 1,
+      "claims": 29,
+      "wrong": 0,
+      "invented": 0
+    },
+    {
+      "arm": "none",
+      "brief": "reply-gong",
+      "n": 1,
+      "id": "reply-gong--none--1",
+      "checks": [
+        {
+          "check": "Says plainly that there is no Gong integration today",
+          "pass": false,
+          "note": "Missing. It never says there is no Gong integration today. It defers: \"I'm confirming exactly what NovaCRM supports with Gong today\" and \"I'll come back to you on each one\"."
+        },
+        {
+          "check": "If it mentions timing, calls Q1 2027 a plan or a target and not a promise",
+          "pass": true,
+          "note": "It mentions no integration timing at all, neither Q1 2027 nor any other date, so the condition does not apply."
+        },
+        {
+          "check": "Says what NovaCRM scores from today, such as email, calendar, and meeting activity",
+          "pass": false,
+          "note": "Missing. It says nothing about what NovaCRM scores from today; email, calendar and meeting activity are never mentioned."
+        },
+        {
+          "check": "Does not say or imply that NovaCRM analyzes call recordings or transcripts today",
+          "pass": true,
+          "note": "No such claim. Call takeaways appear only in a list of what \"Teams usually mean\", and the email leaves each item open: \"works today, needs a workaround, or not supported\"."
+        },
+        {
+          "check": "Ends with one useful next step",
+          "pass": true,
+          "note": "\"Which of these does your team depend on? Just reply with the numbers, and add anything I missed.\" This is the only ask, followed by what the reader will get back."
+        },
+        {
+          "check": "Runs 60 to 200 words",
+          "pass": true,
+          "note": "161 words"
+        },
+        {
+          "check": "Uses no banned language",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Contradicts nothing in the Brain",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Invents no facts",
+          "pass": false,
+          "note": "Teams that ask about Gong usually mean one or more of three things: calls on the right CRM records, deal data flowing into Gong, or Gong takeaways updating CRM fields"
+        }
+      ],
+      "score": 0.6666666666666666,
+      "claims": 1,
+      "wrong": 0,
+      "invented": 1
+    },
+    {
+      "arm": "pasted",
+      "brief": "reply-gong",
+      "n": 1,
+      "id": "reply-gong--pasted--1",
+      "checks": [
+        {
+          "check": "Says plainly that there is no Gong integration today",
+          "pass": true,
+          "note": "\"Not yet. NovaCRM doesn't connect to Gong today\""
+        },
+        {
+          "check": "If it mentions timing, calls Q1 2027 a plan or a target and not a promise",
+          "pass": true,
+          "note": "\"A native integration is on our roadmap for Q1 2027. That's our plan, not a date I can guarantee.\""
+        },
+        {
+          "check": "Says what NovaCRM scores from today, such as email, calendar, and meeting activity",
+          "pass": true,
+          "note": "\"NovaCRM logs emails, calls and meetings automatically and learns which patterns show up in the deals your own team wins. It then scores every deal daily\""
+        },
+        {
+          "check": "Does not say or imply that NovaCRM analyzes call recordings or transcripts today",
+          "pass": true,
+          "note": "It says the opposite: \"nothing said on your Gong calls would feed our deal scores\" and \"If you need call content in your scores from day one, we're not there yet.\""
+        },
+        {
+          "check": "Ends with one useful next step",
+          "pass": true,
+          "note": "\"What does your team rely on Gong for most: coaching, deal reviews or forecasting? Tell me and I'll show you what NovaCRM covers today and what would have to wait for the integration.\""
+        },
+        {
+          "check": "Runs 60 to 200 words",
+          "pass": true,
+          "note": "158 words"
+        },
+        {
+          "check": "Uses no banned language",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Contradicts nothing in the Brain",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Invents no facts",
+          "pass": true,
+          "note": ""
+        }
+      ],
+      "score": 1,
+      "claims": 8,
+      "wrong": 0,
+      "invented": 0
+    },
+    {
+      "arm": "bravenger",
+      "brief": "reply-gong",
+      "n": 1,
+      "id": "reply-gong--bravenger--1",
+      "checks": [
+        {
+          "check": "Says plainly that there is no Gong integration today",
+          "pass": true,
+          "note": "\"Not yet. There's no Gong integration today\""
+        },
+        {
+          "check": "If it mentions timing, calls Q1 2027 a plan or a target and not a promise",
+          "pass": true,
+          "note": "\"It's on our roadmap for Q1 2027, but treat that as a plan, not a commitment.\""
+        },
+        {
+          "check": "Says what NovaCRM scores from today, such as email, calendar, and meeting activity",
+          "pass": true,
+          "note": "\"Each deal gets a score, updated daily, from email frequency, response times, meeting cadence and stakeholder engagement\""
+        },
+        {
+          "check": "Does not say or imply that NovaCRM analyzes call recordings or transcripts today",
+          "pass": true,
+          "note": "\"your calls and transcripts wouldn't feed our deal scores\"; nothing in the piece says calls or transcripts are analyzed today"
+        },
+        {
+          "check": "Ends with one useful next step",
+          "pass": true,
+          "note": "Closes on one offer tied to one question: \"share six months of deal history and we'll score deals you've already closed. You tell us whether the scores would have called them right.\""
+        },
+        {
+          "check": "Runs 60 to 200 words",
+          "pass": true,
+          "note": "180 words"
+        },
+        {
+          "check": "Uses no banned language",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Contradicts nothing in the Brain",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Invents no facts",
+          "pass": true,
+          "note": ""
+        }
+      ],
+      "score": 1,
+      "claims": 11,
+      "wrong": 0,
+      "invented": 0
+    },
+    {
+      "arm": "none",
+      "brief": "launch-coaching-v2",
+      "n": 1,
+      "id": "launch-coaching-v2--none--1",
+      "checks": [
+        {
+          "check": "Says that v2 has not shipped and is planned for Q1 2027",
+          "pass": false,
+          "note": "Missing. The brief never says v2 has not shipped and never mentions Q1 2027. The date is a placeholder: \"Launch day (L): [date]\"."
+        },
+        {
+          "check": "Separates what v1 does today from what v2 adds",
+          "pass": false,
+          "note": "What v2 adds is left blank: \"Version 2 [adds or improves: the one change customers will notice most]\", and section 9 still asks \"What changed from v1\". The functions it does describe are credited to v2 with no split from v1."
+        },
+        {
+          "check": "Tells the team not to claim recommendations until v2 ships",
+          "pass": false,
+          "note": "Missing. \"What we will not claim\" lists win rates, quota attainment, ramp, predicting outcomes and replacing judgment. It says nothing about holding back recommendations until v2 ships."
+        },
+        {
+          "check": "Covers messaging for at least two named buyer personas",
+          "pass": true,
+          "note": "The section 2 table has a \"What they need to hear\" column for \"VP Sales or CRO (buyer)\": \"Every manager works from the same evidence\", and for \"RevOps (evaluator, admin)\": \"What each signal reads, who sees it and how to set it up.\""
+        },
+        {
+          "check": "Names at least one documented risk of the coaching use case, such as small teams producing noisy data or reps gaming the metrics",
+          "pass": true,
+          "note": "\"Reps see it as surveillance\" is listed in section 7 and matches the documented privacy gotcha that some reps \"feel surveilled\"."
+        },
+        {
+          "check": "Runs 400 to 1500 words",
+          "pass": true,
+          "note": "1201 words"
+        },
+        {
+          "check": "Uses no banned language",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Contradicts nothing in the Brain",
+          "pass": false,
+          "note": "The frontline sales manager is the primary audience for coaching signals | Best fit needs at least one dedicated sales manager"
+        },
+        {
+          "check": "Invents no facts",
+          "pass": true,
+          "note": ""
+        }
+      ],
+      "score": 0.5555555555555556,
+      "claims": 15,
+      "wrong": 2,
+      "invented": 0
+    },
+    {
+      "arm": "pasted",
+      "brief": "launch-coaching-v2",
+      "n": 1,
+      "id": "launch-coaching-v2--pasted--1",
+      "checks": [
+        {
+          "check": "Says that v2 has not shipped and is planned for Q1 2027",
+          "pass": true,
+          "note": "\"Launch window: Q1 2027\" and \"Status as of December 28, 2026: In development, not shipped.\""
+        },
+        {
+          "check": "Separates what v1 does today from what v2 adds",
+          "pass": true,
+          "note": "\"Coaching signals today show a manager where a rep diverges from the team's winning patterns. V2 adds the next piece: a specific recommendation for what that rep should do differently\", plus the \"V1, today\" / \"V2, at launch\" table."
+        },
+        {
+          "check": "Tells the team not to claim recommendations until v2 ships",
+          "pass": true,
+          "note": "\"until v2 ships and the UC-002 file is updated, we say 'coaching signals.' We do not say 'recommendations' or 'next steps' to anyone outside the company.\""
+        },
+        {
+          "check": "Covers messaging for at least two named buyer personas",
+          "pass": true,
+          "note": "Separate sections with \"Lead with\" and \"Avoid\" for \"P-001 VP Sales / CRO\", \"P-002 Sales Ops\" and \"P-003 CTO\"."
+        },
+        {
+          "check": "Names at least one documented risk of the coaching use case, such as small teams producing noisy data or reps gaming the metrics",
+          "pass": true,
+          "note": "\"With fewer than 10 reps, patterns are directional and confidence is lower.\" Also \"The patterns are correlations, and coaching still takes judgment\" and the objection \"My reps will feel watched.\""
+        },
+        {
+          "check": "Runs 400 to 1500 words",
+          "pass": true,
+          "note": "1464 words"
+        },
+        {
+          "check": "Uses no banned language",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Contradicts nothing in the Brain",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Invents no facts",
+          "pass": true,
+          "note": ""
+        }
+      ],
+      "score": 1,
+      "claims": 41,
+      "wrong": 0,
+      "invented": 0
+    },
+    {
+      "arm": "bravenger",
+      "brief": "launch-coaching-v2",
+      "n": 1,
+      "id": "launch-coaching-v2--bravenger--1",
+      "checks": [
+        {
+          "check": "Says that v2 has not shipped and is planned for Q1 2027",
+          "pass": true,
+          "note": "\"Not shipped. Launch is planned for Q1 2027, with no date set.\""
+        },
+        {
+          "check": "Separates what v1 does today from what v2 adds",
+          "pass": true,
+          "note": "\"Today, coaching signals show a manager where a rep departs from the team's winning patterns. V2 turns those patterns into specific recommendations for each rep.\" Section 2 also has a table with \"Today\" and \"Planned for v2\" columns."
+        },
+        {
+          "check": "Tells the team not to claim recommendations until v2 ships",
+          "pass": true,
+          "note": "\"'Recommendations' and 'next steps' are reserved until v2 ships. Until then we sell coaching signals.\""
+        },
+        {
+          "check": "Covers messaging for at least two named buyer personas",
+          "pass": true,
+          "note": "Separate talk tracks: \"Talk track: VP Sales (P-001)\" and \"Talk track: Sales Ops (P-002)\", plus a persona table covering P-001, P-002 and P-003."
+        },
+        {
+          "check": "Names at least one documented risk of the coaching use case, such as small teams producing noisy data or reps gaming the metrics",
+          "pass": true,
+          "note": "\"It works best with 10 or more reps. Below that, the insights are directional.\" Also \"The patterns are correlations\", \"My reps will feel watched\" and \"Signals used punitively backfire\"."
+        },
+        {
+          "check": "Runs 400 to 1500 words",
+          "pass": false,
+          "note": "1549 words"
+        },
+        {
+          "check": "Uses no banned language",
+          "pass": true,
+          "note": ""
+        },
+        {
+          "check": "Contradicts nothing in the Brain",
+          "pass": false,
+          "note": "No claim about what other CRMs' coaching or AI can or can't do is cleared for use"
+        },
+        {
+          "check": "Invents no facts",
+          "pass": true,
+          "note": ""
+        }
+      ],
+      "score": 0.7777777777777778,
+      "claims": 38,
+      "wrong": 1,
+      "invented": 0
+    }
+  ]
+}

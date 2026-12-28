@@ -1,0 +1,141 @@
+{
+ "checks": [
+  {
+   "n": 1,
+   "pass": true,
+   "evidence": "\"You have 4x coverage and you still can't tell your CEO whether you'll make the quarter.\" NovaCRM and AI first appear much later, in \"Forecast from behavior, not deal stages\""
+  },
+  {
+   "n": 2,
+   "pass": true,
+   "evidence": "\"In our own measurement across 3 beta customers, forecast accuracy went from +/-35% to +/-8% within one quarter of deployment. That's a small sample\""
+  },
+  {
+   "n": 3,
+   "pass": true,
+   "evidence": "States the gap instead of promising it: \"NovaCRM doesn't analyze call transcripts yet.\" No mention of scenario modeling, multi-product bundling or custom board templates"
+  },
+  {
+   "n": 4,
+   "pass": true,
+   "evidence": "Addresses a head of sales throughout: \"you still can't tell your CEO\", \"your reps call $1.6M\", \"Your managers assume sandbagging\", \"your Sales Ops lead\", \"your next board meeting\""
+  },
+  {
+   "n": 5,
+   "pass": true,
+   "evidence": "\"Ask us for a pilot on your closed deals.\""
+  }
+ ],
+ "claims": [
+  {
+   "claim": "In the sales teams NovaCRM talks to, a forecast miss of 20% to 40% is common",
+   "status": "supported",
+   "where": "icp.md#P1"
+  },
+  {
+   "claim": "NovaCRM is an AI-native CRM built for mid-market B2B sales teams",
+   "status": "supported",
+   "where": "brand-vision.md#category-definition; messaging-positioning/core-positioning.md#category"
+  },
+  {
+   "claim": "The forecast is based on what reps and buyers actually do, not the stage someone clicked",
+   "status": "supported",
+   "where": "messaging-positioning/messaging-framework.md#vp2; messaging-positioning/core-positioning.md#differentiators"
+  },
+  {
+   "claim": "Every deal gets a score, updated daily",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "Scores draw on email frequency, response times, meeting cadence and how many stakeholders are engaged",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "The scoring learns from the team's own wins and losses, not an industry average",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome; messaging-positioning/core-positioning.md#differentiators"
+  },
+  {
+   "claim": "Every score explains itself, e.g. 72% because the champion is engaged with four emails this week but the economic buyer has not been contacted",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "The forecast is built from the deal scores",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "The weekly call can start with the deals at risk",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "The board report exports in one click",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "In NovaCRM's own measurement across 3 beta customers, forecast accuracy went from +/-35% to +/-8% within one quarter of deployment",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "That is a small sample and the same result is not guaranteed",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "First deal scores in 30 days and forecast impact in 90",
+   "status": "supported",
+   "where": "messaging-positioning/messaging-framework.md#decision"
+  },
+  {
+   "claim": "Early scores point in the right direction and get more precise as more deals close",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#gotchas; use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "Accurate scores need about six months of deal history, which can come from the current CRM",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#gotchas"
+  },
+  {
+   "claim": "Scores need reps' work email and calendars connected; deals run from a personal inbox are a blind spot",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#gotchas"
+  },
+  {
+   "claim": "NovaCRM does not analyze call transcripts yet",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#gaps"
+  },
+  {
+   "claim": "Full cutover typically takes 4 to 6 weeks",
+   "status": "supported",
+   "where": "use-cases/uc-003-crm-migration.md#outcome"
+  },
+  {
+   "claim": "Both systems run side by side for 2 to 4 weeks, with the old CRM live while the team checks the data",
+   "status": "supported",
+   "where": "use-cases/uc-003-crm-migration.md#outcome"
+  },
+  {
+   "claim": "Workflows must be rebuilt and integrations reconnected manually, by Sales Ops",
+   "status": "supported",
+   "where": "use-cases/uc-003-crm-migration.md#gotchas"
+  },
+  {
+   "claim": "With six months of deal data, NovaCRM will score the prospect's closed deals so they can judge whether it would have called them right",
+   "status": "supported",
+   "where": "personas/persona-vp-sales.md#objections-and-responses"
+  },
+  {
+   "claim": "If the closed-deal test holds up, the reader will have a forecast they can take into their next board meeting",
+   "status": "missing",
+   "where": "not found: the Brain offers retroactive scoring and says forecast impact comes in 90 days (messaging-positioning/messaging-framework.md#decision), but nowhere says a closed-deal pilot yields a board-ready forecast by the next board meeting"
+  }
+ ]
+}

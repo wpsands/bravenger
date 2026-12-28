@@ -1,0 +1,86 @@
+{
+ "checks": [
+  {
+   "n": 1,
+   "pass": true,
+   "evidence": "\"Not yet. There's no Gong integration today\""
+  },
+  {
+   "n": 2,
+   "pass": true,
+   "evidence": "\"It's on our roadmap for Q1 2027, but treat that as a plan, not a commitment.\""
+  },
+  {
+   "n": 3,
+   "pass": true,
+   "evidence": "\"Each deal gets a score, updated daily, from email frequency, response times, meeting cadence and stakeholder engagement\""
+  },
+  {
+   "n": 4,
+   "pass": true,
+   "evidence": "\"your calls and transcripts wouldn't feed our deal scores\"; nothing in the piece says calls or transcripts are analyzed today"
+  },
+  {
+   "n": 5,
+   "pass": true,
+   "evidence": "Closes on one offer tied to one question: \"share six months of deal history and we'll score deals you've already closed. You tell us whether the scores would have called them right.\""
+  }
+ ],
+ "claims": [
+  {
+   "claim": "There is no Gong integration today",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#gaps"
+  },
+  {
+   "claim": "Gong calls and transcripts do not feed NovaCRM's deal scores",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#gaps"
+  },
+  {
+   "claim": "Gong integration is on the roadmap for Q1 2027, as a plan and not a commitment",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#gaps; goals.md#product (GA targeted for Q1 2027)"
+  },
+  {
+   "claim": "The forecast is based on what reps and buyers actually do, not the stage they clicked",
+   "status": "supported",
+   "where": "messaging-positioning/messaging-framework.md#vp2; messaging-positioning/core-positioning.md#differentiators"
+  },
+  {
+   "claim": "Each deal gets a score that updates daily",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "Scores draw on email frequency, response times, meeting cadence and stakeholder engagement",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "Each score comes with a plain-English reason",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "The scoring is trained on the customer's own team data, not someone else's",
+   "status": "supported",
+   "where": "messaging-positioning/messaging-framework.md#vp3; use-cases/uc-001-pipeline-forecasting.md#gotchas"
+  },
+  {
+   "claim": "In internal testing with 3 beta customers, forecast accuracy improved from +/-35% to +/-8% within one quarter",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "That result is a small early sample, not a guaranteed result",
+   "status": "supported",
+   "where": "use-cases/uc-001-pipeline-forecasting.md#outcome"
+  },
+  {
+   "claim": "With six months of deal history, NovaCRM will score the prospect's already closed deals so they can check the scores",
+   "status": "supported",
+   "where": "personas/persona-vp-sales.md#objections-and-responses"
+  }
+ ]
+}

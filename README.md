@@ -34,7 +34,7 @@ skills/                 ← 16 skills: content, governance, Brain evolution, set
 workflows/              ← 4 multi-agent workflows: cascade-check, citation-audit, brain-audit, eval
 hooks/                  ← A person approves every Brain edit, then it is linted
 .claude-plugin/         ← Plugin and marketplace manifests
-evals/                  ← Golden briefs + rubric: proof the Brain works
+evals/                  ← Golden briefs + rubric, and the published comparison in compare/
 prompts/                ← The same agents as prompts, for non-Claude-Code tools (ChatGPT, API, etc.)
 scripts/                ← The linter, the hooks, and the setup script
 test/                   ← Test suite for the validators (Node built-in test runner)
@@ -66,6 +66,16 @@ An 11-step read order, citation requirements, and forbidden language (`company-b
 **The feedback loop.** `/bravenger:propose-update` ingests field evidence — won/lost deal notes, support tickets, recurring drift-log entries — and proposes cited Brain amendments for human approval. Reality flows back into the Brain instead of drifting away from it.
 
 **Evals.** `/bravenger:eval` generates output for golden briefs (`evals/golden/`) using the real discipline subagents, then scores each output with a three-judge panel against `evals/rubric.md`. This is the answer to "does the Brain actually work" — run it after `/bravenger:setup` and after major messaging changes.
+
+## Does it work?
+
+An early answer, from 3 briefs written three ways and scored blind on nine yes or no checks:
+
+| No brain | Brain pasted into the prompt | Bravenger |
+| --- | --- | --- |
+| 70% | 96% | 93% |
+
+Having a Brain helped. On these three briefs the agents did not beat a pasted document. Nine drafts are too few to settle it. The [drafts, verdicts, and method](evals/compare/README.md) are published, and you can run the test yourself.
 
 ## Quick start
 
