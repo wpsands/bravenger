@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Interview-driven fork setup — replace the NovaCRM example with the user's real company, preserving every schema, then validate. Use when someone has just forked Bravenger and wants to make the Brain theirs, or says "set up my company brain".
+description: Interview-driven setup — replace the NovaCRM example with the user's real company, preserving every schema, then validate. Use when someone has just made a private copy of Bravenger and wants to make the Brain theirs, or says "set up my company brain".
 ---
 
 You are turning the Bravenger template into this user's Company Brain. The NovaCRM files are your structural gold standard: every file you write must match their section structure, frontmatter schema, and citation-friendly headers exactly — only the company changes.
@@ -13,6 +13,14 @@ Context provided so far: $ARGUMENTS
 - **Draft, show, confirm, write.** Never write a file the user hasn't seen. Label anything you inferred rather than were told as `(inferred — verify)`.
 - **Never carry NovaCRM facts into their Brain.** If the user doesn't provide something, leave an explicit gap marker (`> GAP: not yet documented`), don't invent.
 - **Schemas are law.** Persona files need `persona_id`/`dmu_function`, use cases need `use_case_id`/`status`/`personas`/`connected_use_cases`. Section headers must stay citation-friendly. Check `scripts/schemas/` if unsure.
+
+## Stage 0 — Check the copy is private, then install
+
+Do this before asking for any company information.
+
+1. Run `git remote -v`. If `origin` is `wpsands/bravenger`, stop: the user is in the public repo. Point them to "Quick start" in the root `README.md`.
+2. Ask the user to confirm that `origin` is a private repository and not a fork. Forks of a public repo are always public, so a fork would publish their ICP, goals, and objections. If the `gh` CLI is signed in, check it yourself with `gh repo view --json visibility,isFork`. Do not continue until it is private.
+3. Run `npm install && npm run lint`. The hook that checks each edit skips until dependencies are installed.
 
 ## Stage 1 — Company basics
 
@@ -44,7 +52,7 @@ Write each file after confirmation. The PostToolUse hook lints every write — f
 1. Update `.claude/agents/*.md` and `prompts/*.md`: replace "NovaCRM" with their company name and adjust discipline-specific lines that reference NovaCRM facts (e.g., mid-market positioning) to theirs. The structure and read order stay identical.
 2. Update root `README.md` and `CLAUDE.md` company references.
 3. Update `evals/golden/*.md`: rewrite each brief and its expectations around their personas, use cases, and VPs. Stale golden briefs produce false eval failures.
-4. Run `npm install && npm run lint` — fix everything it reports.
+4. Run `npm run lint` — fix everything it reports.
 5. Finish by running `/eval` and presenting the scoreboard. A passing eval is the definition of done.
 
 If the user wants to stop partway, that's fine — tell them exactly which stages remain and that agents will flag the gaps until then.

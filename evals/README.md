@@ -9,7 +9,7 @@ Run it:
 /eval marketing  # one discipline
 ```
 
-Why this exists: linters check that the Brain is *well-formed*; drift checks catch violations in *content you already have*. Evals answer the question forks actually care about — does a customized Brain make agent output measurably better than a bare prompt? Run `/eval` after replacing the NovaCRM example with your own company data, and again after any major messaging change.
+Why this exists: linters check that the Brain is *well-formed*; drift checks catch violations in *content you already have*. Evals answer the question that matters once the Brain is yours: does a customized Brain make agent output measurably better than a bare prompt? Run `/eval` after replacing the NovaCRM example with your own company data, and again after any major messaging change.
 
 Scores are relative to *your* Brain: a failing eval either means the agent misbehaved or your golden expectations no longer match your Brain. Keep `golden/` briefs updated when the Brain changes — stale expectations produce false failures.
 
