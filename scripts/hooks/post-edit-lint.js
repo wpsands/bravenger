@@ -38,33 +38,16 @@ async function main() {
   const resolved = path.resolve(filePath);
   if (!resolved.startsWith(BRAIN_DIR + path.sep)) process.exit(0);
 
-  let runFrontmatter, runCitations, runLanguage;
+  let lint;
   try {
-    ({ run: runFrontmatter } = await import("../validate-frontmatter.js"));
-    ({ run: runCitations } = await import("../check-citations.js"));
-    ({ run: runLanguage } = await import("../scan-forbidden-language.js"));
+    ({ lint } = await import("../lint-brain.js"));
   } catch {
     // Dependencies not installed (fresh copy) — skip rather than block edits.
     console.error("Brain lint hook skipped: run `npm install` to enable edit-time linting.");
     process.exit(0);
   }
 
-  const checks = [
-    ["Frontmatter", runFrontmatter],
-    ["Citations", runCitations],
-    ["Forbidden language", runLanguage],
-  ];
-
-  const failures = [];
-  for (const [name, run] of checks) {
-    try {
-      const { passed, errors } = run();
-      if (!passed) failures.push({ name, errors });
-    } catch (err) {
-      failures.push({ name, errors: [err.message] });
-    }
-  }
-
+  const failures = lint().filter((r) => !r.passed);
   if (failures.length === 0) process.exit(0);
 
   console.error(

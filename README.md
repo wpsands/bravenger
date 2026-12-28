@@ -28,7 +28,7 @@ company-brain/          ← Primary example (NovaCRM, a fictional AI-native CRM)
 .claude/agents/         ← 6 subagents: marketing, sales, pmm, product, cs, drift-check
 .claude/skills/         ← 16 skills: content, governance, Brain evolution, setup
 .claude/workflows/      ← 4 multi-agent workflows: cascade-check, citation-audit, brain-audit, eval
-.claude/settings.json   ← PostToolUse hook: every Brain edit is linted instantly
+.claude/settings.json   ← Hooks: a person approves every Brain edit, then it is linted
 evals/                  ← Golden briefs + rubric: proof the Brain works
 prompts/                ← Canonical prompts for non-Claude-Code tools (ChatGPT, API, etc.)
 scripts/                ← Mechanical validation (lint, frontmatter, citations, language)
@@ -46,7 +46,7 @@ ICP, personas, use cases, and goals. This is the ground truth that feeds everyth
 Category definition, differentiators, value propositions, objection handlers, and funnel-stage messaging. All grounded in the foundation layer.
 
 **Governance** — Rules for AI agents, enforced by machinery.
-An 11-step read order, citation requirements, and forbidden language (`company-brain/AGENTS.md`) — enforced three ways: a PostToolUse hook lints every Brain edit the moment it happens, CI lints every push, and agentic audits catch what linters can't (see below).
+An 11-step read order, citation requirements, and forbidden language (`company-brain/AGENTS.md`) — enforced four ways: an agent must ask you before it changes a Brain file, a hook lints every edit the moment it happens, CI lints every push, and agentic audits catch what linters can't (see below).
 
 ## The agent layer (Claude Code)
 
@@ -96,14 +96,30 @@ Using something other than Claude Code? The `prompts/` directory has the canonic
 
 ## Validation
 
-Three layers, mechanical to semantic:
+Mechanical to semantic:
 
 | Layer | What | When |
 |-------|------|------|
-| `npm run lint` | Frontmatter schemas, citation links, forbidden language | Edit-time (hook), CI, on demand |
+| `npm run lint` | Frontmatter, every file and section reference, forbidden language, IDs and registries | Edit-time (hook), CI, on demand |
 | `/drift-check` | Content vs Brain: voice, persona, positioning violations | Before publishing anything |
 | `/brain-audit` | Brain vs itself: citation faithfulness, contradictions, staleness | Weekly, or after edit bursts |
 | `/eval` | Output quality: golden briefs scored by judge panel | After setup and messaging changes |
+
+**What the linter catches.** 20 planted errors and 15 correct edits are permanent tests in `test/planted/`. The linter must catch all 20 and flag none of the 15. It matches the terms your Brain lists, in any word form. It does not catch synonyms or a wrong fact in a well formed sentence. `/brain-audit` looks for those.
+
+**Allowing one use of a banned term.** Sometimes the Brain has to quote what it bans. Say so on that line, with a reason. Each entry covers one use:
+
+```markdown
+Every vendor says "AI-powered." <!-- lint-allow: ai-powered -- quotes what vendors claim -->
+```
+
+**Section anchors.** A reference must match a heading exactly. Give a heading that will be reworded a stable anchor, such as `### Priority 1: Win the launch {#priority-1}`.
+
+## Guarded edits
+
+An agent cannot change `company-brain/` on its own. A hook (`scripts/hooks/guard-brain-edits.js`) stops each edit and asks you, in every mode that can ask. Where nobody can answer, such as a `claude -p` run or bypass mode, the edit is refused.
+
+The hook reads shell commands on a best effort basis, and it does not see edits made outside Claude Code or by other connected tools. Review Brain changes in a pull request as the backstop. On GitHub, protect `main` and require a review.
 
 The validators themselves are covered by a test suite built on Node's built-in test runner — no test framework dependency:
 

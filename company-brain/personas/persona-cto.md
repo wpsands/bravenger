@@ -52,7 +52,7 @@ They are the technical evaluator for NovaCRM. They can block a deal single-hande
 
 1. **"Every sales tool becomes my problem."** Sales buys tools without consulting engineering. Then they need "a quick integration" that takes 3 sprints. The CTO inherits maintenance on a tool they never evaluated. OAuth tokens break, webhooks fail, and their on-call rotation gets paged for sales tooling.
 
-2. **"I can't evaluate AI claims."** Every vendor says "AI-powered." Most of them are running a logistic regression on 5 features and calling it machine learning. The CTO wants to understand the model architecture, training data, and failure modes. Vendors never provide this.
+2. **"I can't evaluate AI claims."** Every vendor says "AI-powered." Most of them are running a logistic regression on 5 features and calling it machine learning. The CTO wants to understand the model architecture, training data, and failure modes. Vendors never provide this. <!-- lint-allow: ai-powered, machine learning -- quotes what vendors claim -->
 
 3. **"The security review is always an afterthought."** Sales Ops finds a tool, gets excited, starts a trial with real customer data, and then asks the CTO to do a security review. By then, customer data is already in a third-party system that hasn't been vetted.
 

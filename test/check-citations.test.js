@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { run, slugify, extractHeadings } from '../scripts/check-citations.js';
+import { run, slugify, extractHeadings, extractReferences } from '../scripts/check-citations.js';
 
 const FIXTURE_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'broken-brain');
 
@@ -35,4 +35,22 @@ test('run flags citations to missing files but accepts valid ones', () => {
   assert.equal(stats.broken, 1);
   assert.equal(stats.valid, 1);
   assert.match(errors.join('\n'), /File not found: "missing-file\.md"/);
+});
+
+test('headings keep a stable anchor, and code blocks hold no headings', () => {
+  const headings = extractHeadings('## Priority 1: Win Q1 {#priority-1}\n```\n# comment\n```\n');
+  assert.ok(headings.has('priority-1'));
+  assert.ok(headings.has('priority-1-win-q1'));
+  assert.ok(!headings.has('comment'));
+});
+
+test('extractReferences finds citations, backticks, and links, and skips templates', () => {
+  const refs = (line) => extractReferences(line).map((r) => [r.file, r.section]);
+  assert.deepEqual(refs('[Source: icp.md#pains] and `goals.md#priority-1`, `#gaps`, [x](icp.md)'), [
+    ['icp.md', 'pains'],
+    ['goals.md', 'priority-1'],
+    [null, 'gaps'],
+    ['icp.md', null],
+  ]);
+  assert.deepEqual(refs('[Source: filename#section] `uc-XXX.md` `personas/` [site](https://x.com/a.md)'), []);
 });

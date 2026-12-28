@@ -1,8 +1,8 @@
 ---
 title: "Rep Coaching Signals"
 use_case_id: "UC-002"
-version: "1.2.0"
-last_updated: "2026-11-10"
+version: "1.2.1"
+last_updated: "2026-12-28"
 status: "fully-supported"
 owner: "Brain Owner"
 
@@ -71,7 +71,7 @@ After deploying NovaCRM's coaching insights:
 
 ## Gaps
 
-- **No prescriptive coaching recommendations yet.** V1 shows where a rep diverges from the team's winning patterns. It does not yet tell the manager what specific action to take. Coaching signals v2, which turns those patterns into specific per-rep recommendations, is in development with launch planned for Q4 2026 (see `goals.md#priority-2`).
+- **No prescriptive coaching recommendations yet.** V1 shows where a rep diverges from the team's winning patterns. It does not yet tell the manager what specific action to take. Coaching signals v2, which turns those patterns into specific per-rep recommendations, is in development with launch planned for Q1 2027 (see `goals.md#priority-2`).
 - **No call transcript analysis.** Coaching insights are based on activity patterns (email, meetings, deal progression), not conversation content. Integration with Gong/Chorus for talk-time ratios, question frequency, and objection handling is on the roadmap.
 - **No custom coaching playbooks.** Managers can't yet create their own coaching sequences triggered by AI insights. The current experience is "here's what to coach" — the delivery mechanism is the manager's 1:1.
 - **Limited support for non-English selling.** Behavior pattern analysis works regardless of language, but any NLP-based features (email sentiment, subject line analysis) are currently English-only.

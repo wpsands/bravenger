@@ -78,12 +78,12 @@ The customer doesn't buy AI. They buy better forecasts, better coaching, faster 
 **Don't:** "Our AI analyzes rep behavior patterns using machine learning."
 
 ### Rule 2: Use "AI-Native," Never "AI-Powered"
-We are positioning a new category. "AI-powered" sounds like a feature bolted onto an existing CRM. "AI-native" signals a fundamentally different architecture.
+We are positioning a new category. "AI-powered" sounds like a feature bolted onto an existing CRM. "AI-native" signals a fundamentally different architecture. <!-- lint-allow: ai-powered -- explains the rule -->
 
 **Do:** "NovaCRM is an AI-native CRM."
 **Don't:** "NovaCRM is an AI-powered CRM platform."
 
-The phrase "AI-powered" may appear only as the label for the competing paradigm in a direct contrast ("AI-powered CRM is a feature. AI-native CRM is a different product."), never as a description of NovaCRM.
+The phrase "AI-powered" may appear only as the label for the competing paradigm in a direct contrast ("AI-powered CRM is a feature. AI-native CRM is a different product."), never as a description of NovaCRM. <!-- lint-allow: ai-powered x2 -- explains the rule -->
 
 ### Rule 3: Name the Alternative, Not Just the Problem
 Every piece of content should make the reader compare NovaCRM against something specific — their current CRM, their current forecasting process, their current coaching approach. Vague problem statements don't drive action.
@@ -95,7 +95,7 @@ Every piece of content should make the reader compare NovaCRM against something 
 Reference team sizes (10-50 reps), company sizes (100-500 employees), and mid-market realities (often no dedicated CRM admin, or one person doing admin alongside everything else; tight budgets; fast onboarding requirements). Generic "enterprise" or "business" language signals we don't understand our audience.
 
 ### Rule 5: Competitive Positioning by Category, Not Feature
-Never do feature-by-feature comparisons. Position by category: "reporting tool vs. selling tool," "AI-powered vs. AI-native," "stripped-down enterprise vs. purpose-built mid-market."
+Never do feature-by-feature comparisons. Position by category: "reporting tool vs. selling tool," "AI-powered vs. AI-native," "stripped-down enterprise vs. purpose-built mid-market." <!-- lint-allow: ai-powered -- names the competing paradigm -->
 
 ### Rule 6: Every Claim Must Be Grounded
 If you claim a customer outcome, reference the use case that delivers it. If you claim a differentiator, reference core-positioning.md. No unsourced claims.
@@ -140,7 +140,7 @@ If you claim a customer outcome, reference the use case that delivers it. If you
 Marketing content drifts when:
 
 1. **Feature-leading.** Content describes AI capabilities before customer outcomes.
-2. **Category confusion.** Content says "AI-powered" instead of "AI-native."
+2. **Category confusion.** Content says "AI-powered" instead of "AI-native." <!-- lint-allow: ai-powered -- names the violation -->
 3. **Persona blurring.** Content targets "sales teams" generically instead of a specific persona.
 4. **Generic claims.** Content could describe any CRM, not specifically NovaCRM.
 5. **Stale comparisons.** Competitive claims don't reflect the current landscape.

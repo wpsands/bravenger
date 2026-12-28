@@ -1,8 +1,8 @@
 ---
 title: "CRM Migration to NovaCRM"
 use_case_id: "UC-003"
-version: "1.2.0"
-last_updated: "2026-11-10"
+version: "1.2.1"
+last_updated: "2026-12-28"
 status: "partially-supported"
 owner: "Brain Owner"
 
@@ -77,7 +77,7 @@ After migrating to NovaCRM using the guided migration toolkit:
 - **Limited Salesforce CPQ migration support.** Companies using Salesforce CPQ for quoting have complex product and pricing data that the current toolkit doesn't handle well. Manual export and restructuring is required.
 - **No rollback after cutover.** During parallel running, rollback is straightforward — just keep using the old CRM. After the full cutover, there's no one-click rollback. The recommendation is to keep the old CRM read-only for 90 days as insurance.
 - **Migration toolkit supports Salesforce, HubSpot, and Pipedrive only.** Companies migrating from Close, Zoho, or other CRMs must use the generic CSV import, which is functional but less guided.
-- **No white-glove migration service yet.** The toolkit is self-serve with documentation. Companies with very complex Salesforce instances (500+ custom fields, 50+ workflow rules) may need more hands-on support than the current toolkit provides. A professional services offering is planned for Q4 2026.
+- **No white-glove migration service yet.** The toolkit is self-serve with documentation. Companies with very complex Salesforce instances (500+ custom fields, 50+ workflow rules) may need more hands-on support than the current toolkit provides. A professional services offering is planned for Q1 2027.
 - **Attachment and file migration is limited.** Deal attachments and email attachments from the source CRM can be migrated, but file size limits and format restrictions apply. Large file libraries may need manual migration.
 
 ## Connected Use Cases

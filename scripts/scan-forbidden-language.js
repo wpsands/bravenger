@@ -1,15 +1,27 @@
 #!/usr/bin/env node
 /**
- * Scans all Brain files for forbidden language defined in brand-vision.md.
- * Skips brand-vision.md itself (where forbidden words are defined) and
- * lines that reference forbidden words in order to warn against them.
+ * Scans every Brain file for language the Brain itself forbids. The banned
+ * terms come from three places:
+ * - "Words We Avoid" in brand-vision.md
+ * - "Forbidden language" lists in messaging-framework.md
+ * - "Never say" rules in core-positioning.md
+ *
+ * A term is exempt only where the Brain is plainly talking about it:
+ * - inside a list of banned language, or right after "never", "not", or "avoid"
+ * - in quotes, in a sentence that opens the line with "Don't", "Never", or "Avoid"
+ * - on a line with a visible, reasoned exception:
+ *     <!-- lint-allow: ai-powered -- names the competing paradigm -->
+ *   Each entry covers one use. Write "ai-powered x2" to cover two.
+ * Quotes, tables, or the word "competitor" on a line do not exempt it.
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { getAllMdFiles, rel, isMain, BRAIN_DIR } from './utils.js';
 
-/** Extracts forbidden words from the "Words We Avoid" table in brand-vision.md content. */
+const QUOTED_RE = /["“]([^"“”]+)["”]/g;
+
+/** Extracts banned words from the "Words We Avoid" table in brand-vision.md. */
 export function extractForbiddenWords(brandVisionContent) {
   const words = [];
 
@@ -38,117 +50,174 @@ export function extractForbiddenWords(brandVisionContent) {
   return [...new Set(words)];
 }
 
-// Files to skip entirely — they define or discuss forbidden language
-const SKIP_FILES = new Set([
-  'brand-vision.md',
-  'drift-log.md', // records drift violations, so it references banned terms by design
-]);
+/** Extracts the quoted phrase that opens each bullet under "**Forbidden language:**". */
+export function extractFrameworkPhrases(content) {
+  const phrases = [];
+  let inList = false;
+  for (const line of content.split(/\r?\n/)) {
+    if (/^\*\*Forbidden language:?\*\*/i.test(line)) {
+      inList = true;
+      continue;
+    }
+    // The list ends at the first line that is neither blank nor a bullet.
+    if (line.trim() !== '' && !/^\s*[-*] /.test(line)) inList = false;
+    if (!inList) continue;
+    const m = line.match(/^\s*[-*] ["“]([^"“”]+)["”]/);
+    if (m) phrases.push(m[1].toLowerCase());
+  }
+  return [...new Set(phrases)];
+}
 
-/** Lines that are defining/referencing forbidden language, not using it. */
-function isExemptLine(line) {
-  const lower = line.toLowerCase();
-  return (
-    // Defining forbidden language
-    lower.includes('forbidden language') ||
-    lower.includes('words we avoid') ||
-    // Instructing not to use a word (e.g., "Don't call it a 'platform'")
-    lower.includes("don't call") ||
-    lower.includes("don't use") ||
-    lower.includes("don't say") ||
-    lower.includes('do not use') ||
-    lower.includes('do not call') ||
-    lower.includes('never say') ||
-    lower.includes('never call') ||
-    lower.includes('avoid:') ||
-    // Quoting forbidden words in the context of warning against them
-    (lower.includes('"') && (lower.includes("don't") || lower.includes('not'))) ||
-    // Table rows that explicitly mark something as forbidden
-    (lower.includes('|') && (lower.includes('why') || lower.includes('use instead')))
-  );
+/** Extracts quoted phrases from "**Never say:**" rules, up to the explanation. */
+export function extractNeverSay(content) {
+  const phrases = [];
+  for (const line of content.split(/\r?\n/)) {
+    const m = line.match(/^\s*[-*]?\s*\*\*Never say:?\*\*:?\s*([^(]*)/i);
+    if (m) for (const q of m[1].matchAll(QUOTED_RE)) phrases.push(q[1].toLowerCase());
+  }
+  return [...new Set(phrases)];
 }
 
 function escapeRegExp(s) {
   return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-export function run(brainDir = BRAIN_DIR, root = path.dirname(brainDir)) {
-  const brandVisionPath = path.join(brainDir, 'brand-vision.md');
-  const forbiddenWords = extractForbiddenWords(fs.readFileSync(brandVisionPath, 'utf8'));
+/** Matches a term across case, hyphens or spaces, multipliers, and word endings. */
+export function compileTerm(term) {
+  let source = escapeRegExp(term.trim())
+    .replace(/(?:\\-|-|\s)+/g, '[-\\s]+')
+    .replace(/^\d+x/, '\\d+x');
+  const lastWord = term.trim().split(/[-\s]+/).pop();
+  if (lastWord.length >= 5 && /[a-z]$/.test(lastWord)) {
+    source = source.endsWith('e')
+      ? `${source.slice(0, -1)}(?:e|es|ed|ing)`
+      : `${source}(?:s|es|ed|ing)?`;
+  }
+  return new RegExp(`(?<![\\w-])${source}(?![\\w])`, 'gi');
+}
 
-  if (forbiddenWords.length === 0) {
+/** Files that record banned language by design. */
+const SKIP_FILES = new Set(['drift-log.md']);
+
+const ALLOW_RE = /<!--\s*lint-allow:\s*(.*?)\s*-->/gi;
+const BAN_LABEL_RE = /\b(forbidden|avoid|never say|never use|don['’]?t say|do not say|banned)\b/i;
+const NEGATED_LINE_RE = /^(?:don['’]?ts?|do not|never|avoid)\b[^.!?]*$/i;
+const NEGATED_QUOTE_RE = /\b(?:never|not|avoid|instead of|rather than)\s+["“]$/i;
+
+/** Parses "lint-allow: term, other term x2 -- reason" into one entry per term. */
+function parseAllowances(line) {
+  const allowances = [];
+  for (const m of line.matchAll(ALLOW_RE)) {
+    const [terms, ...reason] = m[1].split(/\s+--\s+/);
+    for (const raw of terms.split(',').map((t) => t.trim().toLowerCase()).filter(Boolean)) {
+      const [, term, count] = raw.match(/^(.*?)(?:\s+x(\d+))?$/);
+      allowances.push({ term, left: Number(count ?? 1), reason: reason.join(' -- ').trim() });
+    }
+  }
+  return allowances;
+}
+
+/** True for a quoted term in a sentence such as: Don't say "seamless migration." */
+function isQuotedInNegatedSentence(line, start, end) {
+  const quote = [...line.matchAll(/["“][^"“”]*["”]/g)].find(
+    (q) => start > q.index && end < q.index + q[0].length
+  );
+  if (!quote) return false;
+  const lead = line
+    .slice(0, quote.index)
+    .replace(/["“][^"“”]*["”]/g, '')
+    .trim()
+    .replace(/^(?:[-*>]|\d+\.)\s+/, '')
+    .replace(/forbidden language\./i, 'forbidden language');
+  return NEGATED_LINE_RE.test(lead);
+}
+
+export function collectTerms(brainDir) {
+  const read = (name) => {
+    const full = path.join(brainDir, name);
+    return fs.existsSync(full) ? fs.readFileSync(full, 'utf8') : '';
+  };
+  return [
+    ...new Set([
+      ...extractForbiddenWords(read('brand-vision.md')),
+      ...extractFrameworkPhrases(read('messaging-positioning/messaging-framework.md')),
+      ...extractNeverSay(read('messaging-positioning/core-positioning.md')),
+    ]),
+  ];
+}
+
+/** Returns [{ line, word, context, message }] for one file's content. */
+export function scanContent(content, patterns, { isBrandVision = false } = {}) {
+  const violations = [];
+  let inBanList = false;
+  let inWordsWeAvoid = false;
+
+  content.split(/\r?\n/).forEach((original, i) => {
+    const allowances = parseAllowances(original);
+    // Blank out allow comments and emphasis so neither hides or fakes a match.
+    const line = original.replace(ALLOW_RE, '').replace(/[*_](?=\S)|(?<=\S)[*_]/g, '');
+    const bare = line.trim().replace(/^(?:[-*>]|\d+\.)\s+/, '');
+    const isHeading = /^#{1,6}\s/.test(original);
+    const isBullet = /^\s*[-*]\s/.test(original);
+    const isLabel = /^\*\*[^*]+\*\*:?\s*$/.test(original.trim());
+
+    if (isHeading) inWordsWeAvoid = isBrandVision && /words we avoid/i.test(original);
+    if (isHeading || isLabel) inBanList = BAN_LABEL_RE.test(original);
+    else if (inBanList && !isBullet && line.trim() !== '') inBanList = false;
+
+    if (inWordsWeAvoid) return;
+    if (inBanList && isBullet && /^["“]/.test(bare)) return;
+
+    const report = (word, message = null) =>
+      violations.push({ line: i + 1, word, context: original.trim().substring(0, 120), message });
+
+    const seen = []; // spans already judged, so "AI-powered CRM" counts once
+    for (const { word, re } of patterns) {
+      for (const m of line.matchAll(re)) {
+        const end = m.index + m[0].length;
+        if (seen.some(([s, e]) => m.index < e && end > s)) continue;
+        seen.push([m.index, end]);
+
+        if (NEGATED_QUOTE_RE.test(line.slice(0, m.index))) continue;
+        if (isQuotedInNegatedSentence(line, m.index, end)) continue;
+
+        const allowed = allowances.find((a) => a.left > 0 && word.includes(a.term));
+        if (!allowed) report(word);
+        else if (!allowed.reason) report(word, `lint-allow for "${allowed.term}" needs a reason after "--"`);
+        if (allowed) allowed.left--;
+      }
+    }
+    for (const a of allowances) {
+      if (a.left > 0) report(a.term, `lint-allow for "${a.term}" covers more than this line uses. Remove the extra.`);
+    }
+  });
+
+  return violations;
+}
+
+export function run(brainDir = BRAIN_DIR, root = path.dirname(brainDir)) {
+  const terms = collectTerms(brainDir);
+  if (terms.length === 0) {
     return { passed: false, errors: ['No forbidden words found. Check brand-vision.md format.'] };
   }
+  // Longest first, so a phrase is reported once and not again as its parts.
+  const patterns = terms
+    .sort((a, b) => b.length - a.length)
+    .map((word) => ({ word, re: compileTerm(word) }));
 
-  // Pre-compile all forbidden word patterns once
-  const compiledPatterns = forbiddenWords.map((word) => ({
-    word,
-    re: new RegExp(`\\b${escapeRegExp(word)}\\b`, 'i'),
-  }));
-
-  const files = getAllMdFiles(brainDir);
-  const violations = [];
-
-  for (const file of files) {
-    const relPath = path.relative(brainDir, file).replace(/\\/g, '/');
+  const errors = [];
+  for (const file of getAllMdFiles(brainDir)) {
+    const relPath = rel(file, brainDir);
     if (SKIP_FILES.has(relPath)) continue;
-
-    const lines = fs.readFileSync(file, 'utf8').split('\n');
-
-    // Track if we're inside a "Forbidden language:" block
-    let inForbiddenBlock = false;
-
-    for (let i = 0; i < lines.length; i++) {
-      const line = lines[i];
-
-      // Detect forbidden language definition blocks (in messaging framework)
-      if (/^\*\*Forbidden language:\*\*/.test(line)) {
-        inForbiddenBlock = true;
-        continue;
-      }
-      if (inForbiddenBlock) {
-        // Block ends at next section, heading, or non-list line
-        if (/^(\*\*|###|---|$)/.test(line) && !/^- /.test(line)) {
-          inForbiddenBlock = false;
-        } else {
-          continue;
-        }
-      }
-
-      if (isExemptLine(line)) continue;
-
-      const lower = line.toLowerCase();
-      for (const { word, re } of compiledPatterns) {
-        if (!re.test(lower)) continue;
-
-        // Code blocks and inline code
-        if (line.trim().startsWith('```') || line.trim().startsWith('`')) continue;
-        // Discussing competitor language or quoting the word to critique it
-        if (
-          lower.includes('competitor') ||
-          lower.includes('everyone says') ||
-          lower.includes('none of those') ||
-          lower.includes('overused') ||
-          lower.includes('meaningless') ||
-          (/["“”]/.test(line) && lower.includes(word))
-        ) {
-          continue;
-        }
-
-        violations.push({
-          file: rel(file, root),
-          line: i + 1,
-          word,
-          context: line.trim().substring(0, 120),
-        });
-      }
+    const found = scanContent(fs.readFileSync(file, 'utf8'), patterns, {
+      isBrandVision: relPath === 'brand-vision.md',
+    });
+    for (const v of found) {
+      errors.push(`${rel(file, root)}:${v.line} — "${v.word}"\n    ${v.message ?? v.context}`);
     }
   }
 
-  return {
-    passed: violations.length === 0,
-    errors: violations.map((v) => `${v.file}:${v.line} — "${v.word}"\n    ${v.context}`),
-    forbiddenWordCount: forbiddenWords.length,
-  };
+  return { passed: errors.length === 0, errors, forbiddenWordCount: terms.length };
 }
 
 // --- Standalone CLI ---
