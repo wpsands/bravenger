@@ -10,11 +10,7 @@
  */
 
 import path from "node:path";
-import { fileURLToPath } from "node:url";
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(__dirname, "..", "..");
-const BRAIN_DIR = path.join(ROOT, "company-brain");
+import { brainOf } from "../utils.js";
 
 function readStdin() {
   return new Promise((resolve) => {
@@ -35,8 +31,9 @@ async function main() {
   const filePath = payload?.tool_input?.file_path;
   if (!filePath || !filePath.endsWith(".md")) process.exit(0);
 
-  const resolved = path.resolve(filePath);
-  if (!resolved.startsWith(BRAIN_DIR + path.sep)) process.exit(0);
+  const resolved = path.resolve(payload.cwd ?? process.cwd(), filePath);
+  const brainDir = brainOf(resolved);
+  if (!brainDir) process.exit(0);
 
   let lint;
   try {
@@ -47,11 +44,11 @@ async function main() {
     process.exit(0);
   }
 
-  const failures = lint().filter((r) => !r.passed);
+  const failures = lint(brainDir).filter((r) => !r.passed);
   if (failures.length === 0) process.exit(0);
 
   console.error(
-    `Brain lint failed after editing ${path.relative(ROOT, resolved)}. Fix these before continuing:`
+    `Brain lint failed after editing ${path.relative(path.dirname(brainDir), resolved)}. Fix these before continuing:`
   );
   for (const { name, errors } of failures) {
     console.error(`\n${name}:`);

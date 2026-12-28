@@ -3,8 +3,8 @@ title: "Persona — The VP Sales"
 persona_id: "P-001"
 role: "VP Sales / CRO"
 dmu_function: "Economic Buyer"
-version: "1.2.0"
-last_updated: "2026-11-10"
+version: "1.2.1"
+last_updated: "2026-12-28"
 owner: "Brain Owner"
 status: production
 ---
@@ -108,7 +108,7 @@ They are the economic buyer for NovaCRM. They sign the check. But they won't sig
 - Don't lead with AI. Lead with the outcome (forecast accuracy, rep productivity), then explain that AI enables it.
 - Don't trash their current CRM. They chose it. Respect that decision while showing what's changed.
 - Don't promise instant results. CRM transitions take time. Be honest about the 90-day ramp.
-- Don't use jargon they don't use: "machine learning models," "neural networks," "predictive analytics engine." Say "deal scoring that learns from your reps."
+- Don't use jargon they don't use: "the model," "algorithm," "machine learning models," "neural networks," "predictive analytics engine." Say "deal scoring that learns from your reps."
 - Don't ignore the political risk. A failed CRM migration can cost them their job. Acknowledge the stakes.
 - Don't skip over implementation. They've been burned. Walk them through the migration plan in detail.
 

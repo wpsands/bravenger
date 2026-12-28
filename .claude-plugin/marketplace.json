@@ -1,0 +1,15 @@
+{
+  "name": "bravenger",
+  "owner": {
+    "name": "Page Sands",
+    "url": "https://sandsdx.com"
+  },
+  "description": "Bravenger, the company brain plugin",
+  "plugins": [
+    {
+      "name": "bravenger",
+      "source": "./",
+      "description": "Company brain for go to market teams: cited marketing, sales, product and CS agents, checks that hold, and a guard on every edit."
+    }
+  ]
+}

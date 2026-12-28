@@ -138,14 +138,14 @@ When a user requests content without specifying a discipline, ask:
 
 > "Which discipline? Marketing, Sales, PMM, Product, or CS?"
 
-Each discipline has a skill that launches the matching subagent (`.claude/agents/`):
-- **`/marketing`** — read `guidelines/marketing-usage.md`, produce output in Marketing format.
-- **`/sales`** — read `guidelines/sales-usage.md`, produce output in Sales format.
-- **`/pmm`** — read `guidelines/product-marketing-usage.md`, produce output in PMM format.
-- **`/product`** — read `guidelines/product-usage.md`, produce output in Product format.
-- **`/cs`** — read `guidelines/customer-success-usage.md`, produce output in CS format.
+Each discipline has a skill that launches the matching subagent (`agents/` in the Bravenger plugin):
+- **`/bravenger:marketing`** — read `guidelines/marketing-usage.md`, produce output in Marketing format.
+- **`/bravenger:sales`** — read `guidelines/sales-usage.md`, produce output in Sales format.
+- **`/bravenger:pmm`** — read `guidelines/product-marketing-usage.md`, produce output in PMM format.
+- **`/bravenger:product`** — read `guidelines/product-usage.md`, produce output in Product format.
+- **`/bravenger:cs`** — read `guidelines/customer-success-usage.md`, produce output in CS format.
 
-**`/drift-check`** — compare the provided content against the Brain's approved messaging, personas, and voice. Flag every violation with a citation.
+**`/bravenger:drift-check`** — compare the provided content against the Brain's approved messaging, personas, and voice. Flag every violation with a citation.
 
 Outside Claude Code, the same instructions are in `prompts/`, generated from the agent files.
 

@@ -5,7 +5,7 @@
  * - the persona and use case registries match the files they list
  * It also warns, without failing, when the current quarter has ended.
  *
- * Wrong facts in prose need judgment. Use /brain-audit for those.
+ * Wrong facts in prose need judgment. Use /bravenger:brain-audit for those.
  */
 
 import fs from 'node:fs';
@@ -88,7 +88,7 @@ export function quarterWarnings(content, today = new Date()) {
   if (!m) return [];
   const end = Date.UTC(Number(m[2]), Number(m[1]) * 3, 1);
   return today.getTime() >= end
-    ? [`goals.md — current priorities are for Q${m[1]} ${m[2]}, which has ended. Run /update-goals.`]
+    ? [`goals.md — current priorities are for Q${m[1]} ${m[2]}, which has ended. Run /bravenger:update-goals.`]
     : [];
 }
 

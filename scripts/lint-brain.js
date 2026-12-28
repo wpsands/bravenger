@@ -2,9 +2,11 @@
 /**
  * Main Brain lint runner. Imports validators as modules and reports results.
  * Usage: node scripts/lint-brain.js
+ * Lints the nearest company-brain/ at or above the current folder.
  * Exit code: 0 if all pass, 1 if any fail.
  */
 
+import fs from 'node:fs';
 import path from 'node:path';
 import { run as runFrontmatter } from './validate-frontmatter.js';
 import { run as runCitations } from './check-citations.js';
@@ -31,6 +33,10 @@ export function lint(brainDir = BRAIN_DIR, root = path.dirname(brainDir)) {
 }
 
 if (isMain(import.meta.url)) {
+  if (!fs.existsSync(BRAIN_DIR)) {
+    console.error('❌ No company-brain/ folder here or above. Run /bravenger:setup to create one.');
+    process.exit(1);
+  }
   console.log('🔍 Running Brain lint checks...\n');
   const results = lint();
 
