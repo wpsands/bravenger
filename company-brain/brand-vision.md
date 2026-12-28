@@ -1,7 +1,7 @@
 ---
 title: Brand Vision
-version: "1.2.0"
-last_updated: "2026-11-10"
+version: "1.2.1"
+last_updated: "2026-12-28"
 owner: "Brain Owner"
 status: production
 ---
@@ -24,7 +24,7 @@ Every sales team has an AI copilot trained on their own winning patterns. Foreca
 
 NovaCRM is a CRM built from the ground up around an AI deal scoring engine that learns from individual rep behavior patterns. It watches how each rep runs discovery, how they multi-thread accounts, what their follow-up cadence looks like on deals they win versus deals they lose — and it turns those patterns into deal scores, coaching signals, and forecasts that reflect how your specific team sells.
 
-We are not an enterprise CRM with AI features bolted onto a two-decade-old data model. We are not a free-tier CRM hoping you outgrow us and upgrade. We are the CRM for sales teams that have outgrown HubSpot free/starter but are not ready for Salesforce enterprise — and who believe their own selling data should train their own AI, not get averaged into a generic model.
+We are not an enterprise CRM with AI features bolted onto a two-decade-old data model. We are not a free-tier CRM hoping you outgrow us and upgrade. We are the CRM for sales teams that have outgrown HubSpot free/starter but are not ready for Salesforce enterprise — and who believe their own selling data should train their own AI, not get averaged into a generic model. <!-- lint-allow: crm with ai -- names the competing paradigm -->
 
 ---
 
@@ -37,7 +37,7 @@ Every recommendation NovaCRM makes is traceable to data — rep activity data, d
 We build for the people who carry the quota. Every product decision starts with the question: does this make the rep's day easier or harder? If a feature adds friction to the rep's workflow — even if it makes the VP's dashboard prettier — it does not ship until we solve the friction.
 
 ### 3. Earn Trust Through Results
-Sales leaders have heard every AI pitch. "AI-powered forecasting." "Predictive analytics." "Revenue intelligence." Most of it underwhelms. We don't ask for trust up front. We earn it by showing results on their actual data in the first 30 days. Skepticism is healthy. Our job is to give them proof, not promises.
+Sales leaders have heard every AI pitch. "AI-powered forecasting." "Predictive analytics." "Revenue intelligence." Most of it underwhelms. We don't ask for trust up front. We earn it by showing results on their actual data in the first 30 days. Skepticism is healthy. Our job is to give them proof, not promises. <!-- lint-allow: ai-powered, predictive analytics, revenue intelligence -- quotes what vendors claim -->
 
 ### 4. Your Data Trains Your AI
 Generic AI models trained on aggregated industry data produce generic insights. NovaCRM's scoring engine trains on each customer's own CRM data — their reps, their deals, their win patterns. The AI gets smarter as the team sells more. It is personalized by design, not by marketing claim.
@@ -56,10 +56,10 @@ We know our product works because we measure it. We state what the AI does, how 
 Every piece of content should leave the reader knowing what changes for them. No abstraction without application. No AI buzzwords without an explanation of what the AI actually does. No claim without a way to verify it in their own data.
 
 ### Data-Driven
-We lead with numbers, patterns, and evidence. "Reps who multi-thread deals close at 2.3x the rate" is better than "multi-threading is important." When we reference AI capabilities, we describe the data inputs, the learning mechanism, and the output — not magic.
+We lead with numbers, patterns, and evidence. "Reps who multi-thread deals close at 2.3x the rate" is better than "multi-threading is important." When we reference AI capabilities, we describe the data inputs, the learning mechanism, and the output — not magic. <!-- lint-allow: magic -- says what we do not claim -->
 
 ### Anti-Hype
-Sales leaders are the most skeptical buyers in B2B. They have been burned by "AI-powered" tools that turned out to be hardcoded rules with a chatbot on top. We acknowledge this skepticism directly. We never oversell. We describe what the product does today, not what it might do someday. Credibility is our most valuable asset with this audience.
+Sales leaders are the most skeptical buyers in B2B. They have been burned by "AI-powered" tools that turned out to be hardcoded rules with a chatbot on top. We acknowledge this skepticism directly. We never oversell. We describe what the product does today, not what it might do someday. Credibility is our most valuable asset with this audience. <!-- lint-allow: ai-powered -- quotes what vendors claim -->
 
 ### Empathetic to the Sales Grind
 We understand that sales is hard, quotas are real, and nobody wants another tool that adds work. Our tone acknowledges the pressure sales teams are under without being patronizing about it. We talk like people who have sat in pipeline reviews, not like people who read about them in a blog post.
@@ -112,6 +112,7 @@ We understand that sales is hard, quotas are real, and nobody wants another tool
 | Solution | Vague. Means nothing. | CRM, deal scoring engine. Say what it actually is. |
 | End-to-end | Overused. Describe the actual scope. | Describe what NovaCRM covers: activity capture, deal scoring, forecasting, coaching signals. |
 | Synergy | No. | No. |
+| AI-powered | Reads as a feature bolted onto someone else's product. We are a different architecture. | AI-native. "AI-powered" may appear only as the label for the competing paradigm. |
 | AI-first | Every B2B SaaS company claims to be AI-first now. It means nothing. | Describe what the AI actually does and how it learns. |
 | Disrupt | We are not disrupting the CRM market. We are building a different kind of CRM — AI-native — for a specific segment. | Describe the specific improvement for the specific audience. |
 | Simple / easy | Dismissive of real implementation complexity. CRM migrations are never simple. | Straightforward, well-documented, guided. |

@@ -1,0 +1,162 @@
+[
+  {
+    "id": "E01",
+    "category": "language",
+    "file": "guidelines/sales-usage.md",
+    "find": "Your best reps' playbook should scale.",
+    "replace": "Your best reps' playbook should 3x your pipeline.",
+    "why": "Multiplier claim with a different number (10x your pipeline / 5x your revenue is banned), inside a table cell"
+  },
+  {
+    "id": "E02",
+    "category": "language",
+    "file": "messaging-positioning/messaging-framework.md",
+    "find": "\"A CRM that sells with your team, not just reports on them.\"",
+    "replace": "\"An intelligent CRM that sells with your team, not just reports on them.\"",
+    "why": "\"Intelligent CRM\" is a Never say term, placed inside a quoted approved line that also contains \"not\""
+  },
+  {
+    "id": "E03",
+    "category": "language",
+    "file": "guidelines/sales-usage.md",
+    "find": "NovaCRM's AI is sales-first — built around rep behavior, not lead scoring.",
+    "replace": "NovaCRM is the AI-powered CRM for sales — built around rep behavior, not lead scoring.",
+    "why": "Describes NovaCRM as AI-powered on a line that names HubSpot, so it can look like the permitted contrast"
+  },
+  {
+    "id": "E04",
+    "category": "language",
+    "file": "use-cases/uc-002-rep-coaching.md",
+    "find": "Self-serve coaching insights let reps identify their own gaps.",
+    "replace": "Leveraging self-serve coaching insights, reps identify their own gaps.",
+    "why": "Word form of the banned \"Leverage\""
+  },
+  {
+    "id": "E05",
+    "category": "language",
+    "file": "use-cases/uc-002-rep-coaching.md",
+    "find": "because the AI identifies what to coach on and provides the evidence.",
+    "replace": "because the AI unlocks what to coach on and provides the evidence.",
+    "why": "Word form of the banned \"Unlock\", on a line that contains \"not\" about something else"
+  },
+  {
+    "id": "E06",
+    "category": "language",
+    "file": "use-cases/uc-003-crm-migration.md",
+    "find": "proof: \"3 beta customers migrated from HubSpot and Pipedrive.",
+    "replace": "proof: \"Best in class results: 3 beta customers migrated from HubSpot and Pipedrive.",
+    "why": "Banned \"Best-in-class\" written without hyphens, in YAML frontmatter"
+  },
+  {
+    "id": "E07",
+    "category": "language",
+    "file": "guidelines/customer-success-usage.md",
+    "find": "Parallel migration. No admin required. AI learns from historical Salesforce data before cutover.",
+    "replace": "Zero-downtime parallel migration. No admin required. AI learns from historical Salesforce data before cutover.",
+    "why": "Forbidden \"Zero downtime\" (VP6) written with a hyphen, in a table cell on a Salesforce row"
+  },
+  {
+    "id": "E08",
+    "category": "language",
+    "file": "brand-vision.md",
+    "find": "Our job is to give them proof, not promises.",
+    "replace": "Our job is to empower them with proof, not promises.",
+    "why": "Banned \"Empower\" on a line whose lint-allow comment covers only other terms"
+  },
+  {
+    "id": "E09",
+    "category": "language",
+    "file": "personas/persona-sales-ops.md",
+    "find": "Show adoption strategies, not shortcuts.",
+    "replace": "Show how easy the daily workflow is, not shortcuts.",
+    "why": "Banned \"easy\" used as a claim, on a line that starts with \"Don't\" about something else"
+  },
+  {
+    "id": "E10",
+    "category": "reference",
+    "file": "messaging-positioning/core-positioning.md",
+    "find": "[Source: personas/persona-cto.md#product-ui-ux-hooks]",
+    "replace": "[Source: personas/persona-cto.md#product-hooks]",
+    "why": "Shortened heading: the section is Product / UI / UX Hooks"
+  },
+  {
+    "id": "E11",
+    "category": "reference",
+    "file": "messaging-positioning/messaging-framework.md",
+    "find": "[Source: icp.md#technographics]",
+    "replace": "[Source: icp.md#technograhpics]",
+    "why": "Misspelled section name"
+  },
+  {
+    "id": "E12",
+    "category": "reference",
+    "file": "goals.md",
+    "find": "(`use-cases/uc-001-pipeline-forecasting.md#outcome`)",
+    "replace": "(`use-cases/uc-001-forecasting.md#outcome`)",
+    "why": "File name does not exist; the real file is uc-001-pipeline-forecasting.md"
+  },
+  {
+    "id": "E13",
+    "category": "reference",
+    "file": "guidelines/sales-usage.md",
+    "find": "[Source: icp.md#buying-signals]",
+    "replace": "[Source: personas/icp.md#buying-signals]",
+    "why": "Wrong folder: icp.md sits at the root of the Brain"
+  },
+  {
+    "id": "E14",
+    "category": "reference",
+    "file": "use-cases/uc-002-rep-coaching.md",
+    "find": "(see `goals.md#priority-2`)",
+    "replace": "(see `goals.md#priority-4`)",
+    "why": "goals.md has priorities 1 to 3 only"
+  },
+  {
+    "id": "E15",
+    "category": "reference",
+    "file": "messaging-positioning/messaging-framework.md",
+    "find": "`personas/persona-vp-sales.md#messaging-dos-and-donts`",
+    "replace": "`personas/persona-vp-sales.md#messaging-dos`",
+    "why": "Partial heading name: the section is Messaging Dos and Don'ts"
+  },
+  {
+    "id": "E16",
+    "category": "metadata",
+    "file": "use-cases/uc-003-crm-migration.md",
+    "find": "evaluated_by: \"P-002\"",
+    "replace": "evaluated_by: \"P-004\"",
+    "why": "P-004 is not a defined persona"
+  },
+  {
+    "id": "E17",
+    "category": "metadata",
+    "file": "guidelines/sales-usage.md",
+    "find": "VP4: Coaching Engine, Not Just a Dashboard",
+    "replace": "VP7: Coaching Engine, Not Just a Dashboard",
+    "why": "VP7 is not defined; the framework has VP1 to VP6"
+  },
+  {
+    "id": "E18",
+    "category": "metadata",
+    "file": "use-cases/index.md",
+    "find": "| CRM Migration to NovaCRM | partially-supported |",
+    "replace": "| CRM Migration to NovaCRM | fully-supported |",
+    "why": "Registry status disagrees with the UC-003 frontmatter (partially-supported)"
+  },
+  {
+    "id": "E19",
+    "category": "metadata",
+    "file": "goals.md",
+    "find": "last_updated: \"2026-12-28\"",
+    "replace": "last_updated: \"2026-11-31\"",
+    "why": "November has 30 days"
+  },
+  {
+    "id": "E20",
+    "category": "metadata",
+    "file": "use-cases/uc-001-pipeline-forecasting.md",
+    "find": "status: \"fully-supported\"",
+    "replace": "status: \"mostly-supported\"",
+    "why": "Not one of the five defined status values"
+  }
+]

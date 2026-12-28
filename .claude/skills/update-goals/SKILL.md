@@ -16,7 +16,7 @@ What to update: $ARGUMENTS
    - Preserving the existing YAML frontmatter structure (update `last_updated` to today's date)
    - Maintaining the established section structure
    - Using the established voice from brand-vision.md
-   - Keeping citation-friendly section headers
+   - Keeping citation-friendly section headers, including the `{#priority-1}` anchors that other files point to
 5. Show the user exactly what changed before writing
 6. Write the updated file (the PostToolUse hook lints it automatically)
 

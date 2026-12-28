@@ -107,7 +107,7 @@ They are the champion for NovaCRM. They evaluate tools, run the implementation, 
 
 ### Don't
 - Don't skip the operational details to get to the AI pitch. They care about data model, field mapping, and workflow automation before they care about AI scoring.
-- Don't minimize migration complexity. "It's easy!" is a red flag. Show that you understand how hard it is, then show how you make it manageable.
+- Don't minimize migration complexity. "It's easy!" is a red flag. Show that you understand how hard it is, then show how you make it manageable. <!-- lint-allow: easy -- quotes what not to say -->
 - Don't promise zero-effort adoption. They know reps resist change. Show adoption strategies, not shortcuts.
 - Don't present ROI numbers without showing the methodology. They'll build their own model. Give them the inputs.
 - Don't go over their head to the VP Sales before they're ready. They want to be the champion, not the person who got bypassed.

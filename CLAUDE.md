@@ -13,7 +13,7 @@ You are working inside a Company Brain — a structured knowledge base that powe
 
 **Workflows** (`.claude/workflows/`): cascade-check, citation-audit, brain-audit, eval.
 
-**Hook**: every Edit/Write to `company-brain/**` is auto-linted (frontmatter, citations, forbidden language). If the hook reports violations, fix them in the same turn.
+**Hooks**: every change to `company-brain/**` stops for the user's approval, then is auto-linted (frontmatter, references, forbidden language, IDs). Do not look for a way around the approval. If the hook reports violations, fix them in the same turn.
 
 ## Non-negotiables (all contexts)
 

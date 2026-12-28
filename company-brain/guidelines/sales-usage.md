@@ -157,7 +157,7 @@ When writing proposal or deal language:
 When competitors come up in conversation, reference `messaging-positioning/core-positioning.md#competitive-landscape`.
 
 ### Key Talking Points
-- **vs. Salesforce:** "Salesforce has the ecosystem and the depth. It's also a reporting-tool CRM with AI added as a feature layer. NovaCRM is an AI-native CRM. The AI isn't a layer — it's the product."
+- **vs. Salesforce:** "Salesforce has the ecosystem and the depth. It's also a reporting-tool CRM with AI added as a feature layer. NovaCRM is an AI-native CRM. The AI isn't a layer — it's the product." <!-- lint-allow: crm with ai -- names the competing paradigm -->
 - **vs. HubSpot CRM:** "HubSpot's AI is marketing-first. NovaCRM's AI is sales-first — built around rep behavior, not lead scoring."
 - **vs. Pipedrive:** "Pipedrive is a pipeline visualization tool. NovaCRM is an AI-native CRM. Visualization shows you the board. Deal intelligence tells you which deals to play."
 - **vs. Close:** "Close optimizes the communication workflow. NovaCRM optimizes the selling strategy."

@@ -1,0 +1,122 @@
+[
+  {
+    "id": "C01",
+    "category": "sentence",
+    "file": "use-cases/uc-001-pipeline-forecasting.md",
+    "find": "Custom board deck formats require manual adjustment.",
+    "replace": "Custom board deck formats require manual adjustment. Sales Ops usually owns that step before each board meeting.",
+    "why": "Ordinary new sentence"
+  },
+  {
+    "id": "C02",
+    "category": "reference",
+    "file": "use-cases/uc-001-pipeline-forecasting.md",
+    "find": "state the sample size and source whenever the figure is used.",
+    "replace": "state the sample size and source whenever the figure is used. The first public accuracy report is a Q1 2027 priority (`goals.md#priority-3`).",
+    "why": "Real section with an explicit anchor"
+  },
+  {
+    "id": "C03",
+    "category": "reference",
+    "file": "use-cases/uc-002-rep-coaching.md",
+    "find": "It takes reps 6+ months to figure it out on their own.",
+    "replace": "It takes reps 6+ months to figure it out on their own. [Source: icp.md#P4]",
+    "why": "Real section with an explicit uppercase anchor"
+  },
+  {
+    "id": "C04",
+    "category": "reference",
+    "file": "goals.md",
+    "find": "Migration friction is the biggest objection.",
+    "replace": "Migration friction is the biggest objection (`messaging-positioning/messaging-framework.md#vp6-migration-without-the-migraine`).",
+    "why": "Real section referenced by its full heading slug"
+  },
+  {
+    "id": "C05",
+    "category": "reference",
+    "file": "guidelines/sales-usage.md",
+    "find": "- **Acknowledge the concern.** It's usually legitimate.",
+    "replace": "- **Acknowledge the concern.** It's usually legitimate. With a VP Sales, check `personas/persona-vp-sales.md#messaging-dos-and-donts` first.",
+    "why": "Real section whose heading contains an apostrophe"
+  },
+  {
+    "id": "C06",
+    "category": "rule",
+    "file": "guidelines/marketing-usage.md",
+    "find": "- Subject lines reference the pain, not the product.",
+    "replace": "- Subject lines reference the pain, not the product.\n- Never \"unlock\" anything in a subject line. Say what the reader will see.",
+    "why": "States a rule by quoting a banned word right after never"
+  },
+  {
+    "id": "C07",
+    "category": "rule",
+    "file": "personas/persona-sales-ops.md",
+    "find": "- Don't ignore their current stack.",
+    "replace": "- Don't say \"seamless integration\" when they ask about their stack. Name what connects and how long it takes.\n- Don't ignore their current stack.",
+    "why": "Quotes a banned phrase inside a Don't say sentence"
+  },
+  {
+    "id": "C08",
+    "category": "rule",
+    "file": "messaging-positioning/messaging-framework.md",
+    "find": "- \"One-click import\" (oversimplifies a real process)",
+    "replace": "- \"One-click import\" (oversimplifies a real process)\n- \"Seamless cutover\" (every cutover needs planning and validation)",
+    "why": "New bullet with a quoted banned phrase in a Forbidden language list"
+  },
+  {
+    "id": "C09",
+    "category": "substring",
+    "file": "icp.md",
+    "find": "Spreadsheets, CRM native forecasting (unreliable), or early-stage Clari/BoostUp.",
+    "replace": "Spreadsheets, simpler CRM native forecasting (unreliable), or early-stage Clari/BoostUp.",
+    "why": "\"simpler\" only contains the letters of a banned word; the Brain already uses it in icp.md"
+  },
+  {
+    "id": "C10",
+    "category": "substring",
+    "file": "personas/persona-cto.md",
+    "find": "Full data export at any time via API or bulk export.",
+    "replace": "Full data export at any time via API or bulk export, including during a company dissolution.",
+    "why": "\"dissolution\" merely contains \"solution\""
+  },
+  {
+    "id": "C11",
+    "category": "substring",
+    "file": "guidelines/customer-success-usage.md",
+    "find": "Escalate immediately. Diagnose root cause:",
+    "replace": "Escalate immediately and record a target resolution date. Diagnose root cause:",
+    "why": "\"resolution\" merely contains \"solution\""
+  },
+  {
+    "id": "C12",
+    "category": "substring",
+    "file": "use-cases/uc-003-crm-migration.md",
+    "find": "Walking away feels like waste, even if staying is worse.",
+    "replace": "Walking away feels like waste, and leaders are uneasy about it, even if staying is worse.",
+    "why": "\"uneasy\" merely contains \"easy\""
+  },
+  {
+    "id": "C13",
+    "category": "sentence",
+    "file": "messaging-positioning/core-positioning.md",
+    "find": "Rep coaching goes from quarterly review to continuous feedback loop.",
+    "replace": "Rep coaching goes from quarterly review to continuous feedback loop. Forecasting and coaching share the same behavior data (UC-001, UC-002).",
+    "why": "New sentence with two defined use case IDs"
+  },
+  {
+    "id": "C14",
+    "category": "metadata",
+    "file": "use-cases/uc-001-pipeline-forecasting.md",
+    "find": "version: \"1.2.1\"\nlast_updated: \"2026-11-14\"",
+    "replace": "version: \"1.2.2\"\nlast_updated: \"2026-12-28\"",
+    "why": "Valid version and date update"
+  },
+  {
+    "id": "C15",
+    "category": "metadata",
+    "file": "personas/index.md",
+    "find": "| Rep coaching pitch | P-001 VP Sales | P-002 Sales Ops |",
+    "replace": "| Rep coaching pitch | P-001 VP Sales | P-002 Sales Ops |\n| CRM renewal conversation | P-002 Sales Ops | P-001 VP Sales |",
+    "why": "New table row with defined persona IDs"
+  }
+]

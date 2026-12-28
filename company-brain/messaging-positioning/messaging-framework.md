@@ -152,7 +152,7 @@ status: production
 **Goal:** Establish the problem and the category.
 
 - "Your CRM is a reporting tool. Your reps know it. Your board knows it. Your forecast reflects it."
-- "AI-powered CRM is a feature. AI-native CRM is a different product."
+- "AI-powered CRM is a feature. AI-native CRM is a different product." <!-- lint-allow: ai-powered -- names the competing paradigm -->
 - "Your best rep's playbook is invisible. The rest of your team is guessing."
 
 ### Consideration
@@ -173,7 +173,7 @@ status: production
 **Goal:** Drive adoption and time-to-value.
 
 - "Your historical data is already imported. The AI is learning your team's patterns right now."
-- "Start with pipeline forecasting. Add coaching alerts in week two. Your reps won't feel disrupted."
+- "Start with pipeline forecasting. Add coaching alerts in week two. Your reps won't feel disrupted." <!-- lint-allow: disrupt -- ordinary sense, not a market claim -->
 - "Your Sales Ops lead owns the configuration. No external admin required."
 
 ---

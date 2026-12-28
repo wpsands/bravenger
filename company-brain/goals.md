@@ -1,7 +1,7 @@
 ---
 title: Company Goals
-version: "1.4.1"
-last_updated: "2026-11-14"
+version: "1.5.0"
+last_updated: "2026-12-28"
 owner: "Brain Owner"
 status: production
 review_cadence: quarterly
@@ -17,7 +17,7 @@ Goals are reviewed quarterly. If a goal changes mid-quarter, update this file.
 
 ## Company-Level Goals
 
-### FY2026 Annual Goals
+### FY2027 Annual Goals
 
 | Goal | Target | Metric | Connected Brain Files |
 |------|--------|--------|----------------------|
@@ -26,7 +26,7 @@ Goals are reviewed quarterly. If a goal changes mid-quarter, update this file.
 | **Net revenue retention** | 120% NRR | Expansion + churn | `use-cases/` |
 | **Deal scoring accuracy** | 85%+ forecast accuracy for customers using AI scoring for 90+ days | Predicted vs. actual close rates, measured monthly | `use-cases/uc-001-pipeline-forecasting.md` |
 | **Mid-market awareness** | NovaCRM recognized in "HubSpot alternative for sales teams" and "AI CRM" conversations | Inbound leads, G2 reviews, community mentions, demo requests | `messaging-positioning/core-positioning.md` |
-| **Product milestones** | Ship coaching signals v2 and the Salesforce migration tool v2 in FY2026; native Gong integration in beta by EOY with GA targeted for Q1 2027 | Features in GA status | `use-cases/uc-002-rep-coaching.md`, `use-cases/uc-003-crm-migration.md`, `use-cases/uc-001-pipeline-forecasting.md` |
+| **Product milestones** | Ship coaching signals v2 and the Salesforce migration tool v2 in FY2027; native Gong integration GA targeted for Q1 2027 | Features in GA status | `use-cases/uc-002-rep-coaching.md`, `use-cases/uc-003-crm-migration.md`, `use-cases/uc-001-pipeline-forecasting.md` |
 
 ---
 
@@ -38,7 +38,7 @@ Discipline targets below are set by the Brain owner at the quarterly goals revie
 
 | Goal | Target | Why It Matters | Primary VP |
 |------|--------|---------------|------------|
-| **Own the "outgrowing HubSpot" narrative** | 4 blog posts/month, 3 LinkedIn posts/week, 2 customer stories/quarter | VP Sales and RevOps leaders search for "HubSpot CRM alternative" and "AI CRM for sales teams." We need content that ranks for these terms and delivers a credible, non-hype answer. (Prospects also search "AI-powered CRM"; content may target that query but never describes NovaCRM that way — see `messaging-positioning/core-positioning.md#category-language-rules`.) | VP5: Built for Mid-Market |
+| **Own the "outgrowing HubSpot" narrative** | 4 blog posts/month, 3 LinkedIn posts/week, 2 customer stories/quarter | VP Sales and RevOps leaders search for "HubSpot CRM alternative" and "AI CRM for sales teams." We need content that ranks for these terms and delivers a credible, non-hype answer. (Prospects also search "AI-powered CRM"; content may target that query but never describes NovaCRM that way — see `messaging-positioning/core-positioning.md#category-language-rules`.) | VP5: Built for Mid-Market <!-- lint-allow: ai-powered -- a search query, never a description of us --> |
 | **Drive inbound through proof, not promises** | 50% of MQLs from content (blog, case studies, product comparisons) | Sales leaders evaluate CRMs by reading reviews, asking peers, and watching demos. Content that shows real deal scoring on real data is the top of our funnel. | VP3: Learns from YOUR Reps |
 | **Build trust through transparency** | Publish quarterly "model accuracy" reports showing aggregate deal scoring performance | Sales leaders are skeptical of AI claims. Publishing our numbers — including where we're wrong — builds credibility that no ad campaign can match. | VP2: Forecast from Behavior, Not Deal Stages |
 
@@ -64,7 +64,7 @@ Discipline targets below are set by the Brain owner at the quarterly goals revie
 |------|--------|---------------|
 | **Coaching signals v2** | Surface rep-specific coaching recommendations based on win pattern analysis | Coaching is a documented ICP pain (`icp.md#pains`, P5 and P7). V1 shows patterns. V2 tells managers specifically what each rep should do differently, grounded in data from their own team's top performers. |
 | **Salesforce migration tool v2** | Extend the migration toolkit's Salesforce path to custom objects, CPQ data, and workflow conversion — the pieces that are manual today (`use-cases/uc-003-crm-migration.md#gotchas`, `#gaps`) | Our sweet spot is companies outgrowing HubSpot, but some prospects are on Salesforce Essentials or overbuilt Salesforce instances they hate. Migration friction is the biggest objection. |
-| **Native Gong integration** | Beta by EOY; GA targeted for Q1 2027 (`use-cases/uc-001-pipeline-forecasting.md#gaps`). Bi-directional sync — Gong conversation data feeds NovaCRM's scoring engine, deal scores surface in Gong | Gong or Chorus customers are a documented buying signal (`icp.md#buying-signals`). Integrating conversation intelligence with deal scoring creates a compound insight that neither tool provides alone. |
+| **Native Gong integration** | GA targeted for Q1 2027 (`use-cases/uc-001-pipeline-forecasting.md#gaps`). Bi-directional sync — Gong conversation data feeds NovaCRM's scoring engine, deal scores surface in Gong | Gong or Chorus customers are a documented buying signal (`icp.md#buying-signals`). Integrating conversation intelligence with deal scoring creates a compound insight that neither tool provides alone. |
 | **Self-serve onboarding** | Time-to-first-deal-score under 48 hours for Team tier (internal target — the customer-facing commitment stays "first deal scores in 30 days" per `messaging-positioning/messaging-framework.md#funnel-stage-messaging`) | Sales teams evaluate tools between deals. If they can't connect their CRM and see deal scores within two days, they'll move to the next demo on their list. |
 
 ### Customer Success
@@ -78,13 +78,13 @@ Discipline targets below are set by the Brain owner at the quarterly goals revie
 
 ---
 
-## Current Quarter Priorities — Q4 2026
+## Current Quarter Priorities — Q1 2027
 
 These are the 3 things that matter most right now. When an agent produces content and multiple directions are equally valid, weight toward these priorities.
 
-### Priority 1: Convert "Outgrowing HubSpot" Awareness into Pipeline
+### Priority 1: Convert "Outgrowing HubSpot" Awareness into Pipeline {#priority-1}
 
-**Why:** Q3 built the awareness engine — comparison content, battle cards, and customer proof points targeting the "outgrowing HubSpot" buyer. That bet is starting to pay: mid-market VP Sales and RevOps leaders are finding us. Q4 is about conversion. The $6M ARR target requires a strong close to the year, and the gap between "they know we exist" and "they're running a POC" is where deals are won or lost. Every discipline should now optimize for demo requests, POC starts, and POC-to-close conversion — not just reach.
+**Why:** Q4 built the awareness engine — comparison content, battle cards, and customer proof points targeting the "outgrowing HubSpot" buyer. That bet is starting to pay: mid-market VP Sales and RevOps leaders are finding us. Q1 is about conversion. The $6M ARR target requires a strong start to the year, and the gap between "they know we exist" and "they're running a POC" is where deals are won or lost. Every discipline should now optimize for demo requests, POC starts, and POC-to-close conversion — not just reach.
 
 **What this means for agents:**
 - Marketing: shift weight from top-of-funnel comparison content toward mid-funnel proof: customer stories, POC walkthroughs, and switching guides that de-risk the migration decision. Still write for the VP Sales persona first, then RevOps Leader second, targeting specific pains from `icp.md#pains`.
@@ -93,9 +93,9 @@ These are the 3 things that matter most right now. When an agent produces conten
 
 **Connected:** `icp.md#pains`, `personas/persona-vp-sales.md`, `personas/persona-sales-ops.md`, `messaging-positioning/core-positioning.md#competitive-landscape`
 
-### Priority 2: Launch Coaching Signals v2 and Drive Business-Tier Expansion
+### Priority 2: Launch Coaching Signals v2 and Drive Business-Tier Expansion {#priority-2}
 
-**Why:** Shipping coaching signals v2 was the top product priority of Q3. Q4 is the launch quarter. V1 surfaced rep behavior patterns — "this rep multi-threads at 40% the rate of your top closer." V2 turns those patterns into specific coaching recommendations grounded in each team's own win patterns. This is our most defensible differentiator and the feature that justifies the Business tier, so the launch is also the engine for the 120% NRR target and the goal of 30% of Team-tier customers evaluating Business tier.
+**Why:** Shipping coaching signals v2 was the top product priority of Q4. Q1 is the launch quarter. V1 surfaced rep behavior patterns — "this rep multi-threads at 40% the rate of your top closer." V2 turns those patterns into specific coaching recommendations grounded in each team's own win patterns. This is our most defensible differentiator and the feature that justifies the Business tier, so the launch is also the engine for the 120% NRR target and the goal of 30% of Team-tier customers evaluating Business tier.
 
 **What this means for agents:**
 - Marketing: the v2 launch is the biggest content moment of the quarter. Ship the launch package: blog post, demo video, "before and after" coaching comparison, and a customer story.
@@ -105,12 +105,12 @@ These are the 3 things that matter most right now. When an agent produces conten
 
 **Connected:** `use-cases/uc-002-rep-coaching.md`, `personas/persona-vp-sales.md`, `messaging-positioning/core-positioning.md#differentiators`
 
-### Priority 3: Publish the First Model Accuracy Report
+### Priority 3: Publish the First Model Accuracy Report {#priority-3}
 
-**Why:** Skepticism is still our biggest headwind — sales leaders have been burned by "AI-powered" tools that didn't deliver. Q3 built the proof layer: accuracy data collected from every customer at 90 days, POC win data, and case studies. Q4 turns that raw material into the first public quarterly model accuracy report, showing aggregate deal scoring performance — including where the model is wrong. Publishing our numbers, misses included, builds the credibility no ad campaign can buy and gives every other piece of content a proof point to cite.
+**Why:** Skepticism is still our biggest headwind — sales leaders have been burned by "AI-powered" tools that didn't deliver. Q4 built the proof layer: accuracy data collected from every customer at 90 days, POC win data, and case studies. Q1 turns that raw material into the first public quarterly model accuracy report, showing aggregate deal scoring performance — including where the model is wrong. Publishing our numbers, misses included, builds the credibility no ad campaign can buy and gives every other piece of content a proof point to cite. <!-- lint-allow: ai-powered -- quotes what vendors claim -->
 
 **What this means for agents:**
-- Marketing: the report is the anchor content of the quarter after the v2 launch. Every AI claim must be grounded in a specific data point from it. "Customers see 20+ percentage point improvement in forecast accuracy within 90 days" is good. "AI-powered forecasting" with no proof is forbidden.
+- Marketing: the report is the anchor content of the quarter after the v2 launch. Every AI claim must be grounded in a specific data point from it. "Customers see 20+ percentage point improvement in forecast accuracy within 90 days" is good. "AI-powered forecasting" with no proof is forbidden. <!-- lint-allow: ai-powered -- quotes the forbidden claim -->
 - Sales: reference the report in outbound and POC proposals. "Here are our published numbers, including where we miss" is the most disarming answer to AI skepticism a rep can give.
 - CS: keep the data pipeline running. Ask every customer at 90 days: "How does your forecast accuracy compare to before NovaCRM?" The report is only as good as the data behind it.
 

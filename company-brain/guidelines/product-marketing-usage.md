@@ -153,7 +153,7 @@ Track quarterly:
 ### Rules
 - Document facts, not opinions. Cite sources.
 - Never disparage competitors by name in external content.
-- Focus on category differentiation (AI-native vs. AI-powered), not feature comparison.
+- Focus on category differentiation (AI-native vs. AI-powered), not feature comparison. <!-- lint-allow: ai-powered -- names the competing paradigm -->
 - Update quarterly or when a material competitive change occurs.
 
 [Source: messaging-positioning/core-positioning.md#competitive-landscape]
@@ -190,7 +190,7 @@ PMM owns drift detection. This is the discipline's most critical ongoing respons
 ### Monthly Drift Check
 1. Select 10-15 pieces of live content (website, blog, sales decks, email sequences, social posts).
 2. For each piece, verify: correct category language ("AI-native"), persona targeting, VP alignment, competitive accuracy.
-3. Flag divergences: "AI-powered" language, feature-leading copy, blurred persona targeting, stale competitive claims.
+3. Flag divergences: "AI-powered" language, feature-leading copy, blurred persona targeting, stale competitive claims. <!-- lint-allow: ai-powered -- names the violation -->
 4. Categorize: Is the content wrong, or is the Brain outdated?
 5. Fix the source. Update content or update the Brain.
 6. Log findings and fixes in a commit with clear rationale.
@@ -199,7 +199,7 @@ PMM owns drift detection. This is the discipline's most critical ongoing respons
 
 | Severity | Definition | Action |
 |----------|-----------|--------|
-| **Critical** | Content describes NovaCRM as "AI-powered" (naming the competing paradigm in a direct contrast is permitted) or makes a false product claim | Fix immediately. Notify all disciplines. |
+| **Critical** | Content describes NovaCRM as "AI-powered" (naming the competing paradigm in a direct contrast is permitted) or makes a false product claim | Fix immediately. Notify all disciplines. <!-- lint-allow: ai-powered -- names the violation --> |
 | **High** | VP or competitive positioning materially different from Brain | Fix within 1 week. |
 | **Medium** | Persona targeting is unclear or tone drifts | Fix in next content update cycle. |
 | **Low** | Minor language inconsistency, no customer impact | Log and fix when file is next updated. |

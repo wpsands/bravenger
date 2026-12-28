@@ -116,7 +116,7 @@ NovaCRM builds an AI-native CRM for mid-market B2B sales teams. The core differe
 - **Structure:** Remote-first
 - **Founder:** Technical (ML background), built the scoring engine
 
-We compete in the CRM space alongside Salesforce, HubSpot CRM, Pipedrive, and Close.com, but we are positioned differently. We are not an enterprise CRM with AI bolted on. We are not a free-tier CRM hoping you upgrade. We are the CRM built from the ground up around AI deal intelligence for sales teams that have outgrown HubSpot free/starter but are not ready for Salesforce enterprise — and who believe their own selling data should train their own AI.
+We compete in the CRM space alongside Salesforce, HubSpot CRM, Pipedrive, and Close.com, but we are positioned differently. We are not an enterprise CRM with AI bolted on. We are not a free-tier CRM hoping you upgrade. We are the CRM built from the ground up around AI deal intelligence for sales teams that have outgrown HubSpot free/starter but are not ready for Salesforce enterprise — and who believe their own selling data should train their own AI. <!-- lint-allow: crm with ai -- names the competing paradigm -->
 
 ---
 

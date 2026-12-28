@@ -47,7 +47,8 @@ export function getFileType(filePath, brainDir = BRAIN_DIR) {
 function validateRequired(frontmatter, schema, filePath, root) {
   const errors = [];
   for (const field of schema.required ?? []) {
-    if (!(field in frontmatter)) {
+    const value = frontmatter[field];
+    if (value === undefined || value === null || value === '') {
       errors.push(`${rel(filePath, root)}: missing required field "${field}"`);
     }
   }
@@ -64,6 +65,24 @@ function validateEnum(value, allowed, field, filePath, root) {
 function validatePattern(value, pattern, field, filePath, root) {
   if (value && pattern && !new RegExp(pattern).test(value)) {
     return [`${rel(filePath, root)}: "${field}" value "${value}" doesn't match pattern ${pattern}`];
+  }
+  return [];
+}
+
+/** `last_updated` must be a quoted, real date that is not in the future. */
+function validateDate(value, filePath, root, today) {
+  if (value === undefined || value === null || value === '') return []; // reported as missing
+  const name = rel(filePath, root);
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    return [`${name}: "last_updated" must be a quoted date such as "2026-12-28"`];
+  }
+  const date = new Date(`${value}T00:00:00Z`);
+  if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, 10) !== value) {
+    return [`${name}: "last_updated" is "${value}", which is not a real date`];
+  }
+  // One day of slack, so an edit made east of UTC is not a future date.
+  if (date.getTime() > today.getTime() + 24 * 60 * 60 * 1000) {
+    return [`${name}: "last_updated" is "${value}", which is in the future`];
   }
   return [];
 }
@@ -92,7 +111,7 @@ function collectIds(files, brainDir) {
 }
 
 /** Second pass: validate every file against its schema and cross-references. */
-function validate(files, ids, brainDir, root) {
+function validate(files, ids, brainDir, root, today) {
   const errors = [];
 
   for (const file of files) {
@@ -111,6 +130,10 @@ function validate(files, ids, brainDir, root) {
     const fileType = getFileType(file, brainDir);
 
     errors.push(...validateRequired(fm, baseSchema, file, root));
+    errors.push(...validateDate(fm.last_updated, file, root, today));
+    if (fileType !== 'use-case') {
+      errors.push(...validateEnum(fm.status, baseSchema.properties.status.enum, 'status', file, root));
+    }
 
     if (fileType === 'use-case') {
       const ucOnlyRequired = (useCaseSchema.required ?? []).filter(
@@ -170,10 +193,10 @@ function validate(files, ids, brainDir, root) {
   return errors;
 }
 
-export function run(brainDir = BRAIN_DIR, root = path.dirname(brainDir)) {
+export function run(brainDir = BRAIN_DIR, root = path.dirname(brainDir), today = new Date()) {
   const files = getAllMdFiles(brainDir);
   const ids = collectIds(files, brainDir);
-  const errors = validate(files, ids, brainDir, root);
+  const errors = validate(files, ids, brainDir, root, today);
   return { passed: errors.length === 0, errors };
 }
 
