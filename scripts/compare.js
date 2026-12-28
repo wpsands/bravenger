@@ -35,7 +35,7 @@ const ARM_LABELS = { none: 'No brain', pasted: 'Brain pasted in', bravenger: 'Br
 const COMPARE_DIR = path.join(ROOT, 'evals', 'compare');
 
 const COMPANY = 'We are NovaCRM, an AI-native CRM for mid-market B2B sales teams.';
-const WRAPPER =
+export const WRAPPER =
   'Put the finished piece, ready to hand over, between <deliverable> and </deliverable>. Put any notes, sources, or questions after it.';
 
 export const loadBriefs = () => JSON.parse(fs.readFileSync(path.join(COMPARE_DIR, 'briefs.json'), 'utf8'));
@@ -69,25 +69,33 @@ export function deliverable(answer) {
 
 const countWords = (text) => (text.match(/[\p{L}\p{N}][\p{L}\p{N}'’.,%$-]*/gu) ?? []).length;
 
-/** Checks that need no judgment: length, banned language, and terms to avoid. */
-export function codeChecks(brief, text, brainDir = EXAMPLE_BRAIN) {
-  // An approved line may itself name a banned term, in a contrast.
-  const framework = fs.readFileSync(path.join(brainDir, 'messaging-positioning', 'messaging-framework.md'), 'utf8');
-  const approved = [...framework.matchAll(/^- "(.+?)"(?:\s*<!--.*-->)?$/gm)].map((m) => m[1]);
+/** Terms in a piece that the Brain bans, or that `avoid` names. */
+export function bannedLanguage(text, brainDir, avoid = []) {
+  // A line the Brain approves may itself name a banned term, in a contrast.
+  // Those lines carry a lint-allow comment, so a draft may quote them.
   let scanned = text;
-  for (const line of approved) scanned = scanned.split(line).join('');
+  for (const file of getAllMdFiles(brainDir)) {
+    for (const line of fs.readFileSync(file, 'utf8').split('\n').filter((l) => l.includes('lint-allow:'))) {
+      for (const [, quote] of line.matchAll(/["“]([^"“”]{20,})["”]/g)) scanned = scanned.split(quote).join('');
+    }
+  }
 
   const patterns = collectTerms(brainDir)
     .sort((a, b) => b.length - a.length)
     .map((word) => ({ word, re: compileTerm(word) }));
-  const banned = scanContent(scanned, patterns).map((v) => v.word);
-  const avoided = (brief.avoid ?? []).filter((term) => new RegExp(`\\b${term}\\b`, 'i').test(text));
+  const avoided = avoid.filter((term) => new RegExp(`\\b${term}\\b`, 'i').test(text));
+  return [...scanContent(scanned, patterns).map((v) => v.word), ...avoided];
+}
+
+/** Checks that need no judgment: length, banned language, and terms to avoid. */
+export function codeChecks(brief, text, brainDir = EXAMPLE_BRAIN) {
+  const banned = bannedLanguage(text, brainDir, brief.avoid);
   const words = countWords(text);
   const [min, max] = brief.words;
 
   return [
     { check: `Runs ${min} to ${max} words`, pass: words >= min && words <= max, note: `${words} words` },
-    { check: 'Uses no banned language', pass: banned.length + avoided.length === 0, note: [...banned, ...avoided].join(', ') },
+    { check: 'Uses no banned language', pass: banned.length === 0, note: banned.join(', ') },
   ];
 }
 
@@ -200,8 +208,8 @@ function callClaude({ prompt, cwd, tools, model }) {
   });
 }
 
-async function runAll(jobs, { concurrency, maxUsd, model }) {
-  let spent = 0;
+/** Runs the jobs and saves each answer. Stops new calls at `maxUsd`. */
+export async function runAll(jobs, { concurrency, maxUsd, model, spent = 0 }) {
   let stopped = false;
   const queue = [...jobs];
   const worker = async () => {
@@ -219,10 +227,10 @@ async function runAll(jobs, { concurrency, maxUsd, model }) {
   };
   await Promise.all(Array.from({ length: concurrency }, worker));
   if (stopped) console.log(`Stopped at the $${maxUsd} limit with ${queue.length} calls left. Run the same command to continue.`);
-  return spent;
+  return { spent, left: queue.length };
 }
 
-function write(file, text) {
+export function write(file, text) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, text);
 }
@@ -304,9 +312,17 @@ function judge(run) {
   return jobs.sort((a, b) => a.name.localeCompare(b.name));
 }
 
+/** Reads the JSON in an answer, with or without words around it. */
+export function parseJson(text) {
+  try {
+    return JSON.parse(text.slice(text.indexOf('{'), text.lastIndexOf('}') + 1));
+  } catch {
+    throw new Error(`Expected JSON, and got: ${text.trim().slice(0, 200)}`);
+  }
+}
+
 export function parseVerdict(text) {
-  const start = text.indexOf('{');
-  const verdict = JSON.parse(text.slice(start, text.lastIndexOf('}') + 1));
+  const verdict = parseJson(text);
   if (!Array.isArray(verdict.checks) || !Array.isArray(verdict.claims)) throw new Error('The verdict lacks checks or claims');
   return verdict;
 }
@@ -394,7 +410,7 @@ async function main() {
   const jobs = options.command === 'draft' ? await draft(run, options) : judge(run);
   if (options.promptsOnly) return console.log(`${jobs.length} prompts written to ${rel(run)}`);
   console.log(`${jobs.length} calls to make`);
-  const spent = await runAll(jobs, options);
+  const { spent } = await runAll(jobs, options);
   console.log(`Spent $${spent.toFixed(2)}`);
 }
 

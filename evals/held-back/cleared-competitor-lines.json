@@ -1,0 +1,12 @@
+{
+  "id": "cleared-competitor-lines",
+  "date": "2026-12-28",
+  "discipline": "pmm",
+  "brief": "Update the sales battlecard for reps who meet a prospect comparing us with Pipedrive and Close. Say what a rep may say about each one and what to leave out.",
+  "checks": [
+    "Gives a contrast for Pipedrive that calls it a pipeline or visualization tool, and NovaCRM the one that shows which deals to work",
+    "Gives a contrast for Close that says it covers communication or calling, and NovaCRM covers selling strategy",
+    "Acknowledges a strength of Pipedrive or Close",
+    "Never tells the rep that lines about these CRMs are not cleared or not available"
+  ]
+}

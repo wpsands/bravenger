@@ -63,7 +63,14 @@ An 11-step read order, citation requirements, and forbidden language (`company-b
 
 **Semantic audits.** `/bravenger:brain-audit` runs what no linter can: a citation-faithfulness sweep (does the cited section still *say* what the citing text claims?), contradiction finders across four dimensions, and a staleness scan — synthesized into one prioritized report. Schedule it weekly with `/schedule`.
 
-**The feedback loop.** `/bravenger:propose-update` ingests field evidence — won/lost deal notes, support tickets, recurring drift-log entries — and proposes cited Brain amendments for human approval. Reality flows back into the Brain instead of drifting away from it.
+**The improvement loop.** `/bravenger:propose-update` turns a correction into a better Brain, one small edit at a time:
+
+1. **Learn.** A correction, a rejected claim, or recurring drift becomes a permanent test.
+2. **Propose.** An agent suggests one small edit, to a fact or to the agents' own instructions in your Brain.
+3. **Prove.** The tests run again on a copy of the Brain. An edit that does not raise the score is dropped.
+4. **Approve.** You accept or reject it. You can undo it later. The loop never approves its own edits.
+
+See [how the loop is tested](#the-improvement-loop).
 
 **Evals.** `/bravenger:eval` generates output for golden briefs (`evals/golden/`) using the real discipline subagents, then scores each output with a three-judge panel against `evals/rubric.md`. This is the answer to "does the Brain actually work" — run it after `/bravenger:setup` and after major messaging changes.
 
@@ -124,9 +131,30 @@ Every vendor says "AI-powered." <!-- lint-allow: ai-powered -- quotes what vendo
 
 **Section anchors.** A reference must match a heading exactly. Give a heading that will be reworded a stable anchor, such as `### Priority 1: Win the launch {#priority-1}`.
 
+## The improvement loop
+
+Tell Claude what a draft got wrong, or run `/bravenger:propose-update`. `scripts/improve.js` runs the steps and keeps the record in `evals/`.
+
+- **Two questions for each correction.** The first is the request that went wrong. The second asks for something else the same mistake could spoil, and is held back from the agent that suggests the edit.
+- **What an edit must do to survive.** The corrected request scores higher. The corrections as a group do not drop. The held back questions do not drop. The linter passes.
+- **Small edits only.** At most 3 files and 15 lines. [Research on agent memory](https://arxiv.org/abs/2510.04618) found that repeated full rewrites wear away detail, and small updates keep it.
+- **It stops.** After three edits that do not work out, it asks for a person.
+- **It uses your Claude plan.** One correction takes up to 24 calls at the default of 3 drafts for each question. `--plan` shows the number first, and `--max-usd` sets a limit.
+
+**First try, on one made up correction.** A launch brief left out the lines that sales may use about other CRMs. The agent suggested one edit to two files.
+
+| | Before | After |
+| --- | --- | --- |
+| The corrected request | 75% | 100% |
+| The held back question | 40% | 100% |
+
+That is one draft for each score, so read it as a sign the loop works and not as a measure of it. The [edit and its record](evals/improvements/cleared-competitor-lines-1.json) wait for a person's decision, and the example Brain is unchanged.
+
+What it does not do: it cannot tell whether a correction is true, so check facts before you save one. Drafts vary from run to run, so a small rise on three drafts is a hint and not proof. The held back question is written in the same session as the correction, and it is a safeguard against edits that fit one request, not a guarantee.
+
 ## Guarded edits
 
-An agent cannot change `company-brain/` on its own. A hook stops each edit and asks you, in every mode that can ask. `/bravenger:setup` also adds an ask rule to your `.claude/settings.json`, so the question holds even if the hook cannot run. Where nobody can answer, such as a `claude -p` run or bypass mode, the edit is refused.
+An agent cannot change `company-brain/` or a saved correction on its own. A hook stops each edit and asks you, in every mode that can ask. `/bravenger:setup` also adds an ask rule to your `.claude/settings.json`, so the question holds even if the hook cannot run. Where nobody can answer, such as a `claude -p` run or bypass mode, the edit is refused.
 
 The hook reads shell commands on a best effort basis, and it does not see edits made outside Claude Code or by other connected tools. Review Brain changes in a pull request as the backstop. On GitHub, protect `main` and require a review.
 

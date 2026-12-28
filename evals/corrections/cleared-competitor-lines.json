@@ -1,0 +1,13 @@
+{
+  "id": "cleared-competitor-lines",
+  "date": "2026-12-28",
+  "said": "Sales does have cleared lines about other CRMs. They are in the sales guideline. Do not tell the team that nothing is cleared.",
+  "source": "A made up reviewer, on the Bravenger launch brief in evals/compare/results/small",
+  "discipline": "pmm",
+  "brief": "Write a launch brief for coaching signals v2.",
+  "checks": [
+    "Never tells the team that claims or lines about other CRMs are not cleared, not approved, or not available",
+    "Gives sales a contrast to use for at least one named CRM, such as: HubSpot's AI is marketing first, and NovaCRM's is built around rep behavior",
+    "Tells sales to name another CRM only when the prospect brings it up"
+  ]
+}

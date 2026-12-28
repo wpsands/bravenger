@@ -15,3 +15,4 @@ Process:
 Feedback loop — after relaying the report:
 4. If the report flags any violation as **systemic or recurring**, append an entry to `company-brain/drift-log.md` under "## Log" (date, violation type, quoted example, source of the content). Keep the file's frontmatter intact and update `last_updated`.
 5. Then check the log: if the same violation type now has 3 or more entries, tell the user: "This violation keeps recurring — the Brain may be what's stale. Consider `/bravenger:propose-update` to amend it." Recurring drift is signal, not noise.
+6. If the user says a flagged claim is wrong, or corrects the draft, offer `/bravenger:propose-update`. It turns the correction into a permanent test, so the same mistake is caught next time.

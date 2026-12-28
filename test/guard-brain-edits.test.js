@@ -62,6 +62,15 @@ test('shell commands that can write to the Brain ask', () => {
   }
 });
 
+test('a saved correction is guarded like the Brain', () => {
+  assert.equal(edit('evals/corrections/gong.json'), 'ask');
+  assert.equal(edit('evals/held-back/gong.json', 'bypassPermissions'), 'deny');
+  assert.equal(bash('rm evals/corrections/gong.json'), 'ask');
+  assert.equal(bash('echo "{}" > evals/held-back/gong.json'), 'ask');
+  assert.equal(bash('cat evals/corrections/gong.json'), null);
+  assert.equal(edit('evals/golden/marketing.md'), null);
+});
+
 test('shell commands that only read, or name another folder, do not ask', () => {
   for (const command of [
     'cat company-brain/icp.md',

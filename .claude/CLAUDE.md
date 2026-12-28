@@ -7,7 +7,7 @@ To work on it with the plugin loaded, start Claude Code with `claude --plugin-di
 - `agents/`, `skills/`, `workflows/`, `hooks/`, `.claude-plugin/`: the plugin. They must hold no NovaCRM facts, because every company uses the same copy. Company facts belong in `company-brain/`.
 - `scripts/`: the linter, the hooks, and `init-brain.js`, which prepares a user's repo
 - `prompts/`: generated from `agents/`. Never edit by hand. Run `npm run sync:prompts`.
-- `evals/`: golden briefs and the rubric
+- `evals/`: golden briefs and the rubric, the published comparison, and the corrections the improvement loop tests against
 - `test/planted/`: planted errors the linter must catch, and correct edits it must not flag
 
 ## Rules
